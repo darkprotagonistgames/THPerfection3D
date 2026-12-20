@@ -66,6 +66,7 @@ GameObject:
   - component: {fileID: 1043049355350135318}
   - component: {fileID: 4578532907354468530}
   - component: {fileID: 5887718025830637391}
+  - component: {fileID: 851670478754176507}
   m_Layer: 0
   m_Name: Zombi
   m_TagString: Untagged
@@ -131,7 +132,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: THPerfection3D::MoveToAuthoring
   Acceleration: 2000
-  MaxMoveSpeed: 400
+  MaxMoveSpeed: 50
   FollowPlayer: 1
 --- !u!114 &4578532907354468530
 MonoBehaviour:
@@ -164,6 +165,34 @@ MonoBehaviour:
   MinSpeedToRotate: 0.1
   LockToFloor: 1
   Health: 200
+--- !u!114 &851670478754176507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7470503837719594817}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b0af6445e28e4547b0aa65b74193ac0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: THPerfection3D::BulletPatternAuthoring
+  BulletPrefab: {fileID: 1114978062233151796, guid: c4adbaa679112db409b131513929f18f, type: 3}
+  BulletsPerVolley: 1
+  SpreadDegrees: 60
+  BulletSpeed: 75
+  SpinPerVolleyDegrees: 0
+  VolleysPerBurst: 3
+  VolleyInterval: 0.15
+  BurstCooldown: 2
+  InitialDelay: 1
+  Range: 120
+  TargetLayers:
+    serializedVersion: 2
+    m_Bits: 1024
+  AimAtTarget: 1
+  SpawnDistance: 7
+  SpawnHeight: 2
 --- !u!1 &9200000000000000101
 GameObject:
   m_ObjectHideFlags: 0
@@ -259,6 +288,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: THPerfection3D::HurtboxAuthoring
   Category: 1
+  InvulnerabilitySeconds: 0.5
   OwnerOverride: {fileID: 3217887740292173017}
 --- !u!1001 &8988396382521227316
 PrefabInstance:

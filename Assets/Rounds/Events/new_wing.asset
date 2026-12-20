@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 87b822c0a24b0c344b9ba3443c275c7d, type: 3}
+  m_Name: new_wing
+  m_EditorClassIdentifier: THPerfection3D::THPerfection.Rounds.RoundEventDefinition
+  EventId: new_wing
+  DisplayName: New Wing
+  Description: Two new rooms attach to open doorways.
+  BaseWeight: 2
+  OmenWeights:
+  - Omen: 2
+    Multiplier: 2
+  - Omen: 5
+    Multiplier: 2.5
+  RequiresAnyOmen: 
+  AllowRepeatInRound: 0
+  AddRooms: 2
+  EnemyPrefabId: 
+  EnemyCountMin: 0
+  EnemyCountMax: 0
+  SpawnTarget: 1

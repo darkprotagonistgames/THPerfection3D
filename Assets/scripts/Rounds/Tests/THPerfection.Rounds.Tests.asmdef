@@ -1,0 +1,25 @@
+{
+    "name": "THPerfection.Rounds.Tests",
+    "rootNamespace": "THPerfection.Rounds.Tests",
+    "references": [
+        "THPerfection3D",
+        "THPerfection.LevelGen",
+        "Unity.Mathematics",
+        "Unity.Entities",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

@@ -46,6 +46,8 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `DirectDamageData` | data | One-shot damage + weapon type applied via `AttackSpawnContext`. |
 | `KeepAfterDeathTag` | tag | Child to detach in world space instead of destroying with the dead root. |
 | `SpawnGroupAnchorTag` | tag | Runtime child that parents spawned attacks and owns their `LinkedEntityGroup`. |
+| `BulletData` | data | Projectile XZ direction, speed, acceleration, speed cap, turn rate, destroy-on-hit. |
+| `BulletPatternData` | data | Enemy volley config (count, spread, speed, spin, burst timing, range, target mask) plus burst/spin runtime state. |
 
 ### Camera, world, radar
 
@@ -96,6 +98,15 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `SpawnRequest` | buffer | Request `EcsSpawnBridge` to place a registered prefab near a point. |
 | `TtlData` | data | Seconds remaining; host entity is destroyed at zero. |
 
+### Rounds (`THPerfection.Rounds`)
+
+| Type | Kind | What it does |
+|------|------|----------------|
+| `RoundStateSingleton` | singleton | Current round index, phase, and the two kept `OmenType` values; written by `RoundDirector`. |
+| `SpawnedByRound` | data | Round index stamped on enemies spawned by a round event. |
+| `RoundEnemyPrefabRegistryTag` | tag | Baked singleton that owns the round enemy prefab list. |
+| `RoundEnemyPrefabEntry` | buffer | Enemy id → entity prefab that round events can spawn. |
+
 ### Generated frame events (`THPerfection.GeneratedEvents`)
 
 Do not edit the generated file by hand; change the ECS Event System config and regenerate.
@@ -139,6 +150,9 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `DirectDamageSystem` | after targeted attack, before event enable | Emits `damageEvent` from `AttackSpawnContext`, then destroys self. |
 | `CombatColliderFollowOwnerSystem` | fixed-step, first | Re-applies baked local offset on kinematic hit/hurt bodies. |
 | `HitboxTriggerSystem` | physics simulation | Overlap hitbox→hurtbox → `damageEvent` + invuln TTL records. |
+| `BulletPatternSystem` | after transforms | Fires fan / ring / spiral volleys of bullet prefabs at the closest matching hurtbox in range; sets `HitboxOwner` to the shooter. |
+| `BulletMoveSystem` | fixed-step, before physics | Integrates `BulletData` (accel, cap, turn) into `PhysicsVelocity` or `LocalTransform`. |
+| `BulletHitSystem` | physics simulation, after `HitboxTriggerSystem` | Zeroes TTL and strips `HitboxData` on destroy-on-hit bullets that overlap a hurtbox. |
 | `DamageEventLoggerSystem` | after event enable | Debug-logs enabled damage events (the only damage log). |
 | `DamageHealthSystem` | after event enable | Subtracts damage from victim `Health` (no logging). |
 | `DeathFromHealthSystem` | after health | Emits one `deathEvent` per victim per frame when health ≤ 0. |
@@ -181,6 +195,7 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 - **Bakers / authoring** live next to many of the types above; they only exist at bake time.
 - **`EcsSpawnBridge`** (MonoBehaviour) consumes `SpawnRequest` and instantiates registered prefabs.
 - **`PlayerInventoryManager`** (MonoBehaviour) reads the weapon catalog and spawns the active weapon entity.
+- **`RoundDirector`** (MonoBehaviour on `BuildingRunDirector`) runs the omen round cycle: offers three omens, applies the discard, rolls events from the kept pair, expands rooms and bulk-spawns enemy entities. No ECS system owns rounds.
 - **`BuildingLayoutEcsBridge`** (MonoBehaviour on `BuildingRunDirector`) commits `BuildingRunState` into the layout singleton and room entities.
 - **`CameraAnchorAuthoring`** (on room prefab children) bakes disabled room camera anchors; instance id stamped at spawn.
 - **`RoomIdDebugOverlay`** (MonoBehaviour) optionally draws room instance ids at each layout cell center in the Game view (`drawRoomIds`).
