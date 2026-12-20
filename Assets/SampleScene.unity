@@ -367,6 +367,8 @@ GameObject:
   - component: {fileID: 881234503}
   - component: {fileID: 881234504}
   - component: {fileID: 881234505}
+  - component: {fileID: 881234507}
+  - component: {fileID: 881234506}
   m_Layer: 0
   m_Name: BuildingRunDirector
   m_TagString: Untagged
@@ -443,6 +445,48 @@ MonoBehaviour:
   m_EditorClassIdentifier: THPerfection3D::BuildingRunAutoStart
   AutoStartOnPlay: 1
   MaxWaitFrames: 120
+--- !u!114 &881234506
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881234501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9f7d50381fc44147a29da8f3cc406f7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: THPerfection3D::THPerfection.Rounds.RoundOmenDebugUI
+  ShowNextRoundButton: 1
+  StatusPosition: {x: 10, y: 160}
+--- !u!114 &881234507
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 881234501}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 44d442d52765be5429853887df47c6a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: THPerfection3D::THPerfection.Rounds.RoundDirector
+  OmenPool:
+  - {fileID: 11400000, guid: 8cfc904e7f101814d862af9db9ddc09c, type: 2}
+  - {fileID: 11400000, guid: 404cd89980d3c394e97173de6f8d37de, type: 2}
+  - {fileID: 11400000, guid: beac8d943fa464c42a0e8ad0ee716027, type: 2}
+  - {fileID: 11400000, guid: 994d7e1dc7ecf4f458a5712efe091118, type: 2}
+  - {fileID: 11400000, guid: 4afc32345cc00404e912c4ac566a5ead, type: 2}
+  - {fileID: 11400000, guid: 1a808c70a7f7ed145b7c13819c0cabd2, type: 2}
+  EventTable:
+  - {fileID: 11400000, guid: 2d8f0223b3fdc51439fce48637c36c8d, type: 2}
+  - {fileID: 11400000, guid: 78e94d94981a8934b943ae2196c726d4, type: 2}
+  - {fileID: 11400000, guid: 4be49041f3b96724691080e47538d719, type: 2}
+  - {fileID: 11400000, guid: 3b6617eebe1d0714eb9a65b8faa6007b, type: 2}
+  - {fileID: 11400000, guid: 2490a50e2ea0a204eb4a271917c54959, type: 2}
+  BeginFirstRoundOnRunStart: 1
+  CellScatter: 0.35
+  SpawnHeightOffset: 0
 --- !u!1 &902263794
 GameObject:
   m_ObjectHideFlags: 0
