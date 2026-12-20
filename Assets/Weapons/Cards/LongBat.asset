@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b057b3be2526c7c4b80e1acdeaa6a4ff, type: 3}
+  m_Name: LongBat
+  m_EditorClassIdentifier: THPerfection3D::THPerfection.Weapons.WeaponCardDefinition
+  WeaponId: long_bat
+  DisplayName: Long Bat
+  Kind: Melee
+  Icon: {fileID: 0}
+  WeaponSystemPrefab: {fileID: 3320494480294988293, guid: 0f57bba03dac1fe4fb1be938b9cf241e, type: 3}
+  Power: 3
+  Amount: 1
+  Cooldown: 2
+  Range: 4
+  Special: 0
+  Description: Extra reach for keeping the crowd at a distance.

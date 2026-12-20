@@ -17,7 +17,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `CharacterTag` | tag | Marks a character entity (player, enemy, NPC). |
 | `FloorLockedMotion` | tag | Character Y comes from the occupied floor; physics cannot raise or drop them. |
 | `FaceVelocityRotation` | data | Min XZ speed squared; when present, rotation follows velocity. |
-| `Health` | data | Current hit points. |
+| `Health` | data | Current and max hit points (`Max` = baked starting health; HUD health bar). |
 | `PlayerMovementData` | data | Player acceleration and max speed. |
 | `PlayerInputData` | data | Normalized XZ move and jump this frame. |
 | `SnapToPlayerTag` | tag | Copy the player `LocalTransform` onto this entity each frame. |
@@ -26,7 +26,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `MoveToTarget` | data | XZ seek target and whether seeking is active. |
 | `ActivePlayerWeaponTag` | tag | Currently equipped runtime weapon-system entity (one at a time). |
 | `PlayerWeaponCatalogTag` | tag | Baked singleton that owns the weapon prefab catalog. |
-| `PlayerWeaponPrefabEntry` | buffer | Slot index → weapon-system prefab entity. |
+| `PlayerWeaponPrefabEntry` | buffer | Weapon card id (`WeaponCardDefinition.Id`) → weapon-system prefab entity. |
 
 ### Combat
 
@@ -39,7 +39,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `HurtboxInvulnerabilityLink` | buffer | Points at TTL invuln record entities for this hurtbox. |
 | `HurtboxInvulnerabilityRecord` | data | TTL entity storing the attacker root this window applies to. |
 | `SpawnInvulnerabilityTag` | tag | Blocks hits for the first physics frame after spawn. |
-| `CombatColliderLocalOffset` | data | Baked local pose so kinematic hit/hurt colliders follow the root. |
+| `CombatColliderLocalOffset` | data | Baked local pose so kinematic hit/hurt colliders follow the root. Non-uniform scale is already in the collider geometry, so it bakes as 1. |
 | `ConeAttackData` | data | Prefab, range, cone half-angle, cooldown, target layer mask. |
 | `TargetedAttackData` | data | Prefab, range, cooldown, target layer mask (closest hurtbox). |
 | `AttackSpawnContext` | data | Origin and target entities on a spawned attack instance. |
@@ -58,7 +58,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `MainEntityCamera` | tag | Baked on the camera-rig/config entity; follow system mirrors the smoothed pose onto it when present. |
 | `WorldSurfaceBounds` | singleton | Playable XZ plane width/depth from origin. |
 | `HeatSignatureData` | data | Radar heat type, amount, and scatter size. |
-| `RadarRendererConfig` | singleton | Radar texture size, filter, color, world mapping. |
+| `RadarRendererConfig` | singleton | Radar texture size, filter, palette colors, grid spacing, blip radius / minimum brightness, follow-player flag, world mapping. |
 
 ### Building layout
 
@@ -182,7 +182,7 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `SafeRandomSpawnerSystem` | simulation, first | Random XZ spawns avoiding spawn-protection spheres. |
 | `PlayerRoomCameraAnchorSystem` | after event enable, before cleanup | Enables room `CameraAnchor`s matching `playerRoomChangedEvent` room id. |
 | `CameraAnchorFollowSystem` | after Rukhanka, before transforms | Moves the GameObject camera toward the nearest enabled room anchor. |
-| `RadarRendererSystem` | `SystemBase` | Paints a heatmap texture from `HeatSignatureData`. |
+| `RadarRendererSystem` | `SystemBase` | Paints the radar texture: grid, a soft blip per in-range `HeatSignatureData` (out of range is skipped), and the player dot; centered on the player when `FollowPlayer` is set. |
 | `TtlSystem` | simulation | Counts down `TtlData` and destroys expired entities. |
 | `EnableAllEcsEventsSystem` | generated | Sets `Enabled` on new frame-event entities. |
 | `CleanupAllEcsEventsSystem` | generated, after enable | Destroys enabled frame-event entities. |

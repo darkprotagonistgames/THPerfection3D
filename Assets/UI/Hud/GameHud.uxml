@@ -1,0 +1,74 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="GameHud.uss" />
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
+
+        <!-- Left panel: radar on top, events later -->
+        <ui:VisualElement name="left-panel" class="side-panel side-panel--left">
+            <ui:VisualElement class="section-header">
+                <ui:Label text="RADAR" class="section-title" />
+            </ui:VisualElement>
+            <ui:VisualElement name="radar-frame" class="radar-frame">
+                <ui:VisualElement name="radar-image" class="radar-image" />
+                <ui:Label name="radar-empty" text="NO SIGNAL" class="radar-empty" />
+            </ui:VisualElement>
+            <ui:VisualElement name="events-area" class="events-area">
+                <ui:Label text="EVENTS" class="section-title section-title--muted" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Middle: game view shows through -->
+        <ui:VisualElement name="game-view" class="game-view" picking-mode="Ignore" />
+
+        <!-- Right panel: counters, health, equipped weapon, hand -->
+        <ui:VisualElement name="right-panel" class="side-panel side-panel--right">
+            <ui:VisualElement class="counter-row">
+                <ui:VisualElement class="counter">
+                    <ui:Label text="Omens" class="counter-label" />
+                    <ui:Label name="omens-value" text="00" class="counter-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="counter counter--last">
+                    <ui:Label text="Inventory" class="counter-label" />
+                    <ui:Label name="inventory-value" text="00" class="counter-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement class="health">
+                <ui:VisualElement class="health-header">
+                    <ui:Label text="Health" class="counter-label" />
+                    <ui:Label name="health-value" text="0 / 0" class="health-value" />
+                </ui:VisualElement>
+                <ui:VisualElement class="health-track">
+                    <ui:VisualElement name="health-fill" class="health-fill" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <ui:VisualElement name="equipped" class="equipped">
+                <ui:VisualElement class="equipped-header">
+                    <ui:Label name="equipped-name" text="NO WEAPON" class="equipped-name" />
+                    <ui:Label name="equipped-kind" text="" class="equipped-kind" />
+                </ui:VisualElement>
+                <ui:VisualElement class="equipped-body">
+                    <ui:VisualElement name="equipped-icon" class="card-icon card-icon--large">
+                        <ui:Label name="equipped-initials" text="" class="card-initials card-initials--large" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="equipped-stats" class="stats" />
+                </ui:VisualElement>
+                <ui:Label name="equipped-description" text="Pick a card from your hand (1-4)." class="equipped-description" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="hand" class="hand">
+                <ui:VisualElement class="hand-row">
+                    <ui:VisualElement name="hand-slot-1" class="hand-slot" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hand-row">
+                    <ui:VisualElement name="hand-slot-0" class="hand-slot" />
+                    <ui:VisualElement name="hand-slot-2" class="hand-slot" />
+                </ui:VisualElement>
+                <ui:VisualElement class="hand-row">
+                    <ui:VisualElement name="hand-slot-3" class="hand-slot" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

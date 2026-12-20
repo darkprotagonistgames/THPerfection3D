@@ -1,0 +1,22 @@
+{
+    "name": "THPerfection.Weapons.Tests",
+    "rootNamespace": "THPerfection.Weapons.Tests",
+    "references": [
+        "THPerfection3D",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

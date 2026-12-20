@@ -14,16 +14,26 @@ public struct RadarRendererConfig : IComponentData
     /// <summary>Width and height of the radar texture in pixels.</summary>
     public int MapSizePixels;
 
-    /// <summary>R channel of the hottest-pixel color.</summary>
-    public float TargetColorR;
+    /// <summary>Color of the hottest pixels.</summary>
+    public Color32 TargetColor;
 
-    /// <summary>G channel of the hottest-pixel color.</summary>
-    public float TargetColorG;
+    public Color32 BackgroundColor;
+    public Color32 GridColor;
+    public Color32 PlayerColor;
 
-    /// <summary>B channel of the hottest-pixel color.</summary>
-    public float TargetColorB;
+    /// <summary>Texture pixels between grid lines. 0 draws only the center cross.</summary>
+    public int GridSpacingPixels;
 
-    /// <summary>World XZ center mapped to the middle of the radar texture.</summary>
+    /// <summary>Base blip radius in texture pixels; a signature's <c>Spread</c> is added to it.</summary>
+    public int BlipRadiusPixels;
+
+    /// <summary>Brightness floor (0-1) for any heated pixel, so a crowd cannot hide a lone blip.</summary>
+    public float MinBlipBrightness;
+
+    /// <summary>Keep the player at the middle of the radar instead of <see cref="WorldCenterXZ"/>.</summary>
+    public bool FollowPlayer;
+
+    /// <summary>World XZ center of the radar when <see cref="FollowPlayer"/> is off or there is no player.</summary>
     public float2 WorldCenterXZ;
 
     /// <summary>
@@ -40,8 +50,8 @@ public struct RadarRendererConfig : IComponentData
 public static class RadarTextureHolder
 {
     /// <summary>
-    /// Written once by <see cref="RadarRendererSystem.OnCreate"/>;
-    /// read by <see cref="RadarUIBridge"/> in its <c>Update</c>.
+    /// Written by <see cref="RadarRendererSystem"/> when it allocates its texture;
+    /// read each frame by the HUD and <see cref="RadarUIBridge"/>.
     /// </summary>
     public static Texture2D Texture;
 }
@@ -55,13 +65,40 @@ public class RadarConfigAuthoring : MonoBehaviour
     [Tooltip("Width and height of the radar texture in pixels.")]
     public int MapSizePixels = 512;
 
-    [Tooltip("Color used for the hottest pixels on the radar. Default: green.")]
-    public Color TargetColor = Color.green;
+    [Header("Colors (see DesignDock/FactionPaletteRules.md)")]
+    [Tooltip("Color used for the hottest pixels on the radar. Default: Lu gold.")]
+    public Color TargetColor = new Color32(0xF0, 0xC0, 0x6A, 0xFF);
 
+    [Tooltip("Default: Neutral BG 1.")]
+    public Color BackgroundColor = new Color32(0x1E, 0x1F, 0x1B, 0xFF);
+
+    [Tooltip("Default: Neutral BG 2.")]
+    public Color GridColor = new Color32(0x35, 0x37, 0x2F, 0xFF);
+
+    [Tooltip("Player dot. Default: Lu cream.")]
+    public Color PlayerColor = new Color32(0xF4, 0xE3, 0xB2, 0xFF);
+
+    [Header("Drawing")]
+    [Min(0)]
+    [Tooltip("Texture pixels between grid lines. 0 draws only the center cross.")]
+    public int GridSpacingPixels = 32;
+
+    [Min(1)]
+    [Tooltip("Base blip radius in texture pixels. Each signature's Spread is added to it.")]
+    public int BlipRadiusPixels = 6;
+
+    [Range(0f, 1f)]
+    [Tooltip("Brightness floor for any heated pixel, so a crowd cannot hide a lone blip.")]
+    public float MinBlipBrightness = 0.5f;
+
+    [Header("World mapping")]
     [Tooltip("Which heat-signature types are rendered. Default: everything.")]
     public HeatSignatureType FilterFlags = HeatSignatureType.Monster | HeatSignatureType.Treasure;
 
-    [Tooltip("World XZ center shown at the middle of the radar.")]
+    [Tooltip("Keep the player at the middle of the radar.")]
+    public bool FollowPlayer = true;
+
+    [Tooltip("World XZ center of the radar when Follow Player is off.")]
     public Vector2 WorldCenterXZ = Vector2.zero;
 
     [Tooltip("Half-size of the square region mapped to the radar (world units on X and Z).")]
@@ -74,13 +111,18 @@ public class RadarConfigAuthoring : MonoBehaviour
             Entity entity = GetEntity(TransformUsageFlags.None);
             AddComponent(entity, new RadarRendererConfig
             {
-                FilterFlags     = authoring.FilterFlags,
-                MapSizePixels   = math.max(1, authoring.MapSizePixels),
-                TargetColorR    = authoring.TargetColor.r,
-                TargetColorG    = authoring.TargetColor.g,
-                TargetColorB    = authoring.TargetColor.b,
-                WorldCenterXZ   = authoring.WorldCenterXZ,
-                WorldHalfExtent = math.max(1f, authoring.WorldHalfExtent),
+                FilterFlags       = authoring.FilterFlags,
+                MapSizePixels     = math.max(1, authoring.MapSizePixels),
+                TargetColor       = authoring.TargetColor,
+                BackgroundColor   = authoring.BackgroundColor,
+                GridColor         = authoring.GridColor,
+                PlayerColor       = authoring.PlayerColor,
+                GridSpacingPixels = math.max(0, authoring.GridSpacingPixels),
+                BlipRadiusPixels  = math.max(1, authoring.BlipRadiusPixels),
+                MinBlipBrightness = math.saturate(authoring.MinBlipBrightness),
+                FollowPlayer      = authoring.FollowPlayer,
+                WorldCenterXZ     = authoring.WorldCenterXZ,
+                WorldHalfExtent   = math.max(1f, authoring.WorldHalfExtent),
             });
         }
     }

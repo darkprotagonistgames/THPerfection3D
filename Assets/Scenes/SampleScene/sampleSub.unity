@@ -194,8 +194,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: THPerfection3D::RadarConfigAuthoring
   MapSizePixels: 512
-  TargetColor: {r: 0, g: 1, b: 0, a: 1}
+  TargetColor: {r: 0.9411765, g: 0.7529412, b: 0.41568628, a: 1}
+  BackgroundColor: {r: 0.11764706, g: 0.12156863, b: 0.105882354, a: 1}
+  GridColor: {r: 0.20784314, g: 0.21568628, b: 0.18431373, a: 1}
+  PlayerColor: {r: 0.95686275, g: 0.8901961, b: 0.69803923, a: 1}
+  GridSpacingPixels: 32
+  BlipRadiusPixels: 6
+  MinBlipBrightness: 0.5
   FilterFlags: -1
+  FollowPlayer: 1
   WorldCenterXZ: {x: 0, y: 0}
   WorldHalfExtent: 500
 --- !u!4 &603575831
@@ -287,15 +294,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2a6330fa67b9e8848bed6f06e0c6ca3e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: THPerfection3D::PlayerWeaponCatalogAuthoring
-  Slots:
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: 0f12913b672816b4e938f541051687ab, type: 3}
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: 0f12913b672816b4e938f541051687ab, type: 3}
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: f2268a9049cb1bd4fa733167edd07aa3, type: 3}
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: f2268a9049cb1bd4fa733167edd07aa3, type: 3}
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: f2268a9049cb1bd4fa733167edd07aa3, type: 3}
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: f2268a9049cb1bd4fa733167edd07aa3, type: 3}
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: 0f12913b672816b4e938f541051687ab, type: 3}
-  - WeaponSystemPrefab: {fileID: 1577290163218352791, guid: 0f12913b672816b4e938f541051687ab, type: 3}
+  Cards:
+  - {fileID: 11400000, guid: d1ce8a07c0f1c2248b2d9b1a99f04f91, type: 2}
+  - {fileID: 11400000, guid: 9dc2b9f9135ae6e478a19cea294f46dc, type: 2}
+  - {fileID: 11400000, guid: 0e1c3c5c13c5ddc4db429c3fd582290a, type: 2}
+  - {fileID: 11400000, guid: 27cdf36eb1471584b9e574ab3b1bf6f0, type: 2}
+  - {fileID: 11400000, guid: fab9309607b98274fbc7316c57937ad1, type: 2}
+  - {fileID: 11400000, guid: 62ac7f85dfac2c448a04310755aa090b, type: 2}
+  - {fileID: 11400000, guid: 8b1af3e936e61f24ca96774a79783a8f, type: 2}
 --- !u!4 &936851136
 Transform:
   m_ObjectHideFlags: 0
@@ -469,7 +475,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: THPerfection3D::SafeRandomSpawner
   Prefab: {fileID: 7470503837719594817, guid: 4bab069a7b4a0bc4c92144e55ae52516, type: 3}
   BoundsMin: {x: -500, y: -500}
-  BoundsMax: {x: 5000, y: 5000}
+  BoundsMax: {x: 500, y: 500}
   SpawnCount: 5
   MaxPushAttempts: 20
   RandomSeed: 0

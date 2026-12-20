@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: THPerfection3D::ConeAttackAuthoring
   ConeAttackPrefab: {fileID: 7373220452427547284, guid: de3181b72c9abf545a73d733478e780f, type: 3}
-  Range: 8
+  Range: 40
   ConeAngleDegrees: 90
   TargetLayers:
     serializedVersion: 2

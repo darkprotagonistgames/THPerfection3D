@@ -41,9 +41,11 @@ public class CharacterSettings : MonoBehaviour
             if (authoring.LockToFloor)
                 AddComponent(entity, new FloorLockedMotion());
 
+            float startHealth = math.max(0f, authoring.Health);
             AddComponent(entity, new Health
             {
-                Value = math.max(0f, authoring.Health),
+                Value = startHealth,
+                Max   = startHealth,
             });
         }
     }
@@ -65,8 +67,11 @@ public struct FaceVelocityRotation : IComponentData
     public float MinSpeedSq;
 }
 
-/// <summary>Current hit points for a character. Baked from <see cref="CharacterSettings"/>.</summary>
+/// <summary>Current and maximum hit points for a character. Baked from <see cref="CharacterSettings"/>.</summary>
 public struct Health : IComponentData
 {
     public float Value;
+
+    /// <summary>Starting / full hit points. The HUD health bar uses it.</summary>
+    public float Max;
 }

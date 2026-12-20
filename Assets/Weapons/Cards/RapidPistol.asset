@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b057b3be2526c7c4b80e1acdeaa6a4ff, type: 3}
+  m_Name: RapidPistol
+  m_EditorClassIdentifier: THPerfection3D::THPerfection.Weapons.WeaponCardDefinition
+  WeaponId: rapid_pistol
+  DisplayName: Rapid Pistol
+  Kind: Gun
+  Icon: {fileID: 0}
+  WeaponSystemPrefab: {fileID: 5367602213086623616, guid: afafefbb577ae9044a34e7f0f47bac18, type: 3}
+  Power: 2
+  Amount: 1
+  Cooldown: 5
+  Range: 2
+  Special: 0
+  Description: Shorter range, much faster trigger.

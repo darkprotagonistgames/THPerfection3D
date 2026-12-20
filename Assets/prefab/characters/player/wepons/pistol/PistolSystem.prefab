@@ -58,7 +58,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: THPerfection3D::TargetedAttackAuthoring
   AttackPrefab: {fileID: 7032308621474493400, guid: b00dc33424c72454a913db815c4b82af, type: 3}
-  Range: 8
+  Range: 120
   TargetLayers:
     serializedVersion: 2
     m_Bits: 256

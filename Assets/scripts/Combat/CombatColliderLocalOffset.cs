@@ -23,8 +23,18 @@ public static class CombatColliderBakeUtility
         {
             LocalPosition = transform.localPosition,
             LocalRotation = transform.localRotation,
-            LocalScale = transform.localScale.y,
+            LocalScale = UniformScaleOrOne(transform.localScale),
         });
+    }
+
+    /// <summary>
+    /// Unity Physics bakes a non-uniform scale into the collider geometry and leaves the entity scale
+    /// at 1, so re-applying it here would scale the collider twice. Only a uniform scale is kept.
+    /// </summary>
+    static float UniformScaleOrOne(Vector3 scale)
+    {
+        bool uniform = Mathf.Approximately(scale.x, scale.y) && Mathf.Approximately(scale.y, scale.z);
+        return uniform ? scale.x : 1f;
     }
 
     public static void EnsureKinematicRigidbody(GameObject gameObject)

@@ -1,0 +1,290 @@
+/* Game side panels. Colors: Lu + Neutral palettes only (Assets/DesignDock/FactionPaletteRules.md).
+   Lu BG #241718 #3B2322 #5A3430 | Lu FG #D46A3A #F0C06A #F4E3B2 | Neutral FG #8A816B #B4AA8B */
+
+.hud-root {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.game-view {
+    flex-grow: 1;
+}
+
+.side-panel {
+    width: 360px;
+    height: 100%;
+    background-color: rgb(36, 23, 24);
+    border-color: rgb(90, 52, 48);
+    padding: 16px;
+    flex-shrink: 0;
+}
+
+.side-panel--left { border-right-width: 2px; }
+.side-panel--right { border-left-width: 2px; }
+
+.section-header {
+    flex-direction: row;
+    align-items: center;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-color: rgb(90, 52, 48);
+}
+
+.section-title {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(244, 227, 178);
+    letter-spacing: 3px;
+}
+
+.section-title--muted {
+    color: rgb(138, 129, 107);
+    font-size: 16px;
+}
+
+/* Radar */
+.radar-frame {
+    height: 326px;
+    background-color: rgb(30, 31, 27);
+    border-width: 2px;
+    border-color: rgb(90, 52, 48);
+    justify-content: center;
+    align-items: center;
+}
+
+.radar-image {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.radar-empty {
+    color: rgb(138, 129, 107);
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.events-area {
+    flex-grow: 1;
+    margin-top: 16px;
+    padding-top: 10px;
+    border-top-width: 1px;
+    border-color: rgb(90, 52, 48);
+}
+
+/* Counters */
+.counter-row {
+    flex-direction: row;
+    margin-bottom: 14px;
+}
+
+.counter {
+    flex-grow: 1;
+    flex-basis: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 50px;
+    padding: 0 10px;
+    margin-right: 10px;
+    background-color: rgb(59, 35, 34);
+    border-width: 1px;
+    border-color: rgb(90, 52, 48);
+}
+
+.counter--last { margin-right: 0; }
+
+.counter-label {
+    font-size: 17px;
+    color: rgb(180, 170, 139);
+}
+
+.counter-value {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(212, 106, 58);
+}
+
+/* Health */
+.health {
+    margin-bottom: 18px;
+}
+
+.health-header {
+    flex-direction: row;
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.health-value {
+    font-size: 17px;
+    color: rgb(244, 227, 178);
+}
+
+.health-track {
+    height: 16px;
+    background-color: rgb(59, 35, 34);
+    border-width: 1px;
+    border-color: rgb(90, 52, 48);
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background-color: rgb(212, 106, 58);
+}
+
+/* Equipped weapon */
+.equipped {
+    margin-bottom: 16px;
+}
+
+.equipped-header {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 8px;
+}
+
+.equipped-name {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(244, 227, 178);
+    letter-spacing: 1px;
+}
+
+.equipped-kind {
+    font-size: 13px;
+    color: rgb(180, 170, 139);
+    letter-spacing: 2px;
+}
+
+.equipped-body {
+    flex-direction: row;
+    border-width: 1px;
+    border-color: rgb(90, 52, 48);
+}
+
+.stats {
+    flex-grow: 1;
+}
+
+.stat-row {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 8px;
+    background-color: rgb(59, 35, 34);
+    border-bottom-width: 1px;
+    border-left-width: 1px;
+    border-color: rgb(90, 52, 48);
+}
+
+.stat-label {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: rgb(244, 227, 178);
+}
+
+.stat-value {
+    font-size: 16px;
+    color: rgb(212, 106, 58);
+}
+
+.equipped-description {
+    white-space: normal;
+    font-size: 14px;
+    color: rgb(180, 170, 139);
+    padding: 10px;
+    border-width: 1px;
+    border-top-width: 0;
+    border-color: rgb(90, 52, 48);
+    background-color: rgb(59, 35, 34);
+}
+
+/* Card art placeholder */
+.card-icon {
+    background-color: rgb(30, 31, 27);
+    justify-content: center;
+    align-items: center;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.card-icon--large {
+    width: 150px;
+    height: 150px;
+}
+
+.card-initials {
+    font-size: 30px;
+    -unity-font-style: bold;
+    color: rgb(240, 192, 106);
+}
+
+.card-initials--large {
+    font-size: 44px;
+}
+
+/* Hand: diamond of four cards */
+.hand {
+    flex-grow: 1;
+    justify-content: center;
+    align-items: center;
+    border-top-width: 1px;
+    border-color: rgb(90, 52, 48);
+    padding-top: 10px;
+}
+
+.hand-row {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.hand-slot {
+    width: 130px;
+    height: 130px;
+    margin: 2px;
+    border-width: 2px;
+    border-color: rgb(90, 52, 48);
+    background-color: rgb(30, 31, 27);
+    justify-content: center;
+    align-items: center;
+}
+
+.hand-slot:hover {
+    border-color: rgb(240, 192, 106);
+}
+
+.hand-slot--empty {
+    opacity: 0.35;
+}
+
+.hand-slot--empty:hover {
+    border-color: rgb(90, 52, 48);
+}
+
+.hand-slot .card-icon {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.hand-slot-name {
+    position: absolute;
+    left: 0; right: 0; bottom: 4px;
+    -unity-text-align: middle-center;
+    font-size: 12px;
+    color: rgb(244, 227, 178);
+}
+
+.hand-slot-key {
+    position: absolute;
+    left: 6px; top: 4px;
+    font-size: 13px;
+    -unity-font-style: bold;
+    color: rgb(212, 106, 58);
+}

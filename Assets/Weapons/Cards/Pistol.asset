@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b057b3be2526c7c4b80e1acdeaa6a4ff, type: 3}
+  m_Name: Pistol
+  m_EditorClassIdentifier: THPerfection3D::THPerfection.Weapons.WeaponCardDefinition
+  WeaponId: pistol
+  DisplayName: Pistol
+  Kind: Gun
+  Icon: {fileID: 0}
+  WeaponSystemPrefab: {fileID: 1577290163218352791, guid: f2268a9049cb1bd4fa733167edd07aa3, type: 3}
+  Power: 2
+  Amount: 1
+  Cooldown: 3
+  Range: 3
+  Special: 0
+  Description: Fires at the nearest target in range.

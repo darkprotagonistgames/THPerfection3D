@@ -1,25 +1,19 @@
-using System;
+using System.Collections.Generic;
+using THPerfection.Weapons;
+using Unity.Collections;
 using Unity.Entities;
 using UnityEngine;
 
 /// <summary>
-/// Bakes weapon-system prefab entity references for <see cref="PlayerInventoryManager"/>.
-/// Place on a GameObject inside your ECS subscene and assign prefabs per attack slot.
+/// Bakes weapon-system prefab entity references keyed by <see cref="WeaponCardDefinition.Id"/> for
+/// <see cref="PlayerInventoryManager"/>. Place on a GameObject inside your ECS subscene and list every
+/// weapon card the player can draw (menu THPerfection/UI/Set Up Sample Scene HUD fills it).
 /// </summary>
 [DisallowMultipleComponent]
 public class PlayerWeaponCatalogAuthoring : MonoBehaviour
 {
-    public const int SlotCount = 4;
-
-    [Serializable]
-    public struct WeaponSlot
-    {
-        [Tooltip("ECS weapon-system prefab for this slot (e.g. ConeAttack, TargetedAttack).")]
-        public GameObject WeaponSystemPrefab;
-    }
-
-    [Tooltip("Slot 0 = Attack1, slot 1 = Attack2, slot 2 = Attack3, slot 3 = Attack4.")]
-    public WeaponSlot[] Slots = new WeaponSlot[SlotCount];
+    [Tooltip("Every weapon card that can be drawn. Each card's WeaponSystemPrefab is baked under its id.")]
+    public List<WeaponCardDefinition> Cards = new();
 
     public class Baker : Baker<PlayerWeaponCatalogAuthoring>
     {
@@ -29,18 +23,22 @@ public class PlayerWeaponCatalogAuthoring : MonoBehaviour
             AddComponent<PlayerWeaponCatalogTag>(entity);
 
             DynamicBuffer<PlayerWeaponPrefabEntry> buffer = AddBuffer<PlayerWeaponPrefabEntry>(entity);
-            WeaponSlot[] slots = authoring.Slots ?? Array.Empty<WeaponSlot>();
+            var seen = new HashSet<string>();
 
-            for (int i = 0; i < slots.Length; i++)
+            foreach (WeaponCardDefinition card in authoring.Cards)
             {
-                GameObject prefab = slots[i].WeaponSystemPrefab;
-                if (prefab == null)
+                if (card == null)
+                    continue;
+
+                DependsOn(card);
+                GameObject prefab = card.WeaponSystemPrefab;
+                if (prefab == null || !seen.Add(card.Id))
                     continue;
 
                 DependsOn(prefab);
                 buffer.Add(new PlayerWeaponPrefabEntry
                 {
-                    SlotIndex = i,
+                    WeaponId = new FixedString64Bytes(card.Id),
                     PrefabEntity = GetEntity(prefab, TransformUsageFlags.Dynamic),
                 });
             }
@@ -51,9 +49,9 @@ public class PlayerWeaponCatalogAuthoring : MonoBehaviour
 /// <summary>Baked singleton marker for <see cref="PlayerWeaponCatalogAuthoring"/>.</summary>
 public struct PlayerWeaponCatalogTag : IComponentData { }
 
-/// <summary>Baked weapon-system prefab reference for one inventory slot.</summary>
+/// <summary>Baked weapon-system prefab reference for one weapon card id.</summary>
 public struct PlayerWeaponPrefabEntry : IBufferElementData
 {
-    public int SlotIndex;
+    public FixedString64Bytes WeaponId;
     public Entity PrefabEntity;
 }
