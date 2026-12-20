@@ -108,6 +108,15 @@ namespace THPerfection.Rounds
 
             _building.RunStarted -= OnRunStarted;
             _building.RunCleared -= OnRunCleared;
+            GamePause.Resume(PauseReason.OmenChoice);
+        }
+
+        void SyncOmenPause()
+        {
+            if (Phase == RoundPhase.ChoosingOmen)
+                GamePause.Pause(PauseReason.OmenChoice);
+            else
+                GamePause.Resume(PauseReason.OmenChoice);
         }
 
         void Update()
@@ -127,6 +136,7 @@ namespace THPerfection.Rounds
             ResetOmenDeck();
             Phase = RoundPhase.Idle;
             _beginPending = BeginFirstRoundOnRunStart;
+            SyncOmenPause();
         }
 
         void OnRunCleared()
@@ -136,6 +146,7 @@ namespace THPerfection.Rounds
             ResetOmenDeck();
             Phase = RoundPhase.Idle;
             _beginPending = false;
+            SyncOmenPause();
             PushEcsState();
         }
 
@@ -172,6 +183,7 @@ namespace THPerfection.Rounds
                 Debug.LogWarning($"[RoundDirector] Only {record.Offered.Count} omens left in the omen deck.");
 
             Phase = RoundPhase.ChoosingOmen;
+            SyncOmenPause();
             PushEcsState();
             OmensOffered?.Invoke(record);
 
@@ -220,6 +232,7 @@ namespace THPerfection.Rounds
                 ApplyEvent(record, record.RolledEvents[i], i);
 
             Phase = RoundPhase.Gameplay;
+            SyncOmenPause();
             PushEcsState();
             Debug.Log(Describe(record));
             RoundResolved?.Invoke(record);

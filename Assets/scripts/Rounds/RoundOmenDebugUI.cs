@@ -1,27 +1,80 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace THPerfection.Rounds
 {
     /// <summary>
-    /// Placeholder IMGUI for the omen choice: three omens shown, click one to discard,
-    /// the remaining two stay active. Replace with real UI later (palette rules apply then).
+    /// Placeholder IMGUI for the omen choice: three omens shown, click one (or press its weapon key,
+    /// Attack1–Attack3 / keys 1–3) to discard, the remaining two stay active. Replace with real UI later
+    /// (palette rules apply then).
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RoundDirector))]
     public sealed class RoundOmenDebugUI : MonoBehaviour
     {
+        static readonly string[] DiscardActionNames = { "Attack1", "Attack2", "Attack3" };
+
         public bool ShowNextRoundButton = true;
 
         [Tooltip("Top-left corner of the round status panel, in screen pixels.")]
         public Vector2 StatusPosition = new(10f, 160f);
 
         RoundDirector _rounds;
+        InputSystem_Actions _actions;
+        readonly InputAction[] _discardActions = new InputAction[DiscardActionNames.Length];
 
         void Awake() => _rounds = GetComponent<RoundDirector>();
+
+        void OnEnable()
+        {
+            _actions ??= new InputSystem_Actions();
+            _actions.Player.Enable();
+
+            InputActionMap playerMap = _actions.Player.Get();
+            for (int i = 0; i < DiscardActionNames.Length; i++)
+                _discardActions[i] = playerMap.FindAction(DiscardActionNames[i], throwIfNotFound: true);
+        }
+
+        void OnDisable()
+        {
+            if (_actions == null)
+                return;
+
+            _actions.Player.Disable();
+            _actions.Dispose();
+            _actions = null;
+        }
+
+        void Update()
+        {
+            if (_rounds == null || _actions == null || _rounds.Phase != RoundPhase.ChoosingOmen)
+                return;
+
+            // The pause menu sits on top of the omen choice; keys wait until it closes.
+            if (GamePause.IsPausedFor(PauseReason.Menu))
+                return;
+
+            for (int i = 0; i < _discardActions.Length && i < _rounds.OfferedOmens.Count; i++)
+            {
+                InputAction action = _discardActions[i];
+                if (!action.WasPerformedThisFrame())
+                    continue;
+
+                // Attack1 is also bound to the left mouse button; mouse picks go through the Discard buttons.
+                if (action.activeControl != null && action.activeControl.device is Pointer)
+                    continue;
+
+                _rounds.DiscardOmen(i);
+                return;
+            }
+        }
 
         void OnGUI()
         {
             if (_rounds == null)
+                return;
+
+            if (GamePause.IsPausedFor(PauseReason.Menu))
                 return;
 
             switch (_rounds.Phase)
@@ -46,7 +99,7 @@ namespace THPerfection.Rounds
             float y = Screen.height * 0.5f - cardH * 0.5f;
 
             GUI.Label(new Rect(x, y - 30f, totalW, 24f),
-                $"Round {_rounds.RoundIndex}: discard one omen. The other two shape this round's events.");
+                $"Round {_rounds.RoundIndex}: discard one omen (click or press 1-3). The other two shape this round's events.");
 
             for (int i = 0; i < omens.Count; i++)
             {
@@ -55,7 +108,7 @@ namespace THPerfection.Rounds
                 GUI.Box(rect, omen.Label);
                 GUI.Label(new Rect(rect.x + 8f, rect.y + 24f, cardW - 16f, cardH - 64f), omen.Description);
 
-                if (GUI.Button(new Rect(rect.x + 8f, rect.yMax - 34f, cardW - 16f, 26f), "Discard"))
+                if (GUI.Button(new Rect(rect.x + 8f, rect.yMax - 34f, cardW - 16f, 26f), i < DiscardActionNames.Length ? $"Discard [{i + 1}]" : "Discard"))
                     _rounds.DiscardOmen(i);
             }
         }

@@ -128,6 +128,10 @@ public class PlayerInventoryManager : MonoBehaviour
         if (_actions == null)
             return;
 
+        // Weapon keys belong to the pause / omen UI while paused (keys 1–3 discard omens).
+        if (GamePause.BlocksGameplayInput)
+            return;
+
         for (int i = 0; i < _attackActions.Length; i++)
         {
             InputAction action = _attackActions[i];
@@ -149,6 +153,9 @@ public class PlayerInventoryManager : MonoBehaviour
     public bool SelectHandSlot(int slot)
     {
         if (!_ready || Deck == null || slot < 0 || slot >= SlotCount)
+            return false;
+
+        if (GamePause.BlocksGameplayInput)
             return false;
 
         WeaponCardDefinition card = Deck.Hand[slot];

@@ -30,6 +30,10 @@ public partial struct BulletPatternSystem : ISystem
     [BurstCompile]
     public void OnUpdate(ref SystemState state)
     {
+        // A ready volley would still fire once at timeScale 0; hold it while paused.
+        if (SystemAPI.HasSingleton<GamePausedTag>())
+            return;
+
         var targets = new NativeList<CombatAttackTargetCandidate>(Allocator.Temp);
         CombatAttackTargeting.CollectHurtboxTargets(_hurtboxTargetQuery, targets);
 

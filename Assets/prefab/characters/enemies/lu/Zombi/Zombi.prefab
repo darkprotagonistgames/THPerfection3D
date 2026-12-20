@@ -148,7 +148,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: THPerfection3D::HeatSignatureAuthoring
   SignatureType: 1
   Heat: 100
-  Spread: 15
+  Spread: 3
 --- !u!114 &5887718025830637391
 MonoBehaviour:
   m_ObjectHideFlags: 0

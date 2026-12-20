@@ -107,6 +107,12 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `RoundEnemyPrefabRegistryTag` | tag | Baked singleton that owns the round enemy prefab list. |
 | `RoundEnemyPrefabEntry` | buffer | Enemy id → entity prefab that round events can spawn. |
 
+### Pause
+
+| Type | Kind | What it does |
+|------|------|----------------|
+| `GamePausedTag` | singleton tag | Exists while `GamePause` is paused (pause menu or omen pick); attack and bullet-pattern systems early-out on it. |
+
 ### Generated frame events (`THPerfection.GeneratedEvents`)
 
 Do not edit the generated file by hand; change the ECS Event System config and regenerate.
@@ -131,7 +137,8 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 
 | System | Group / notes | What it does |
 |--------|---------------|----------------|
-| `PlayerInputSystem` | `SystemBase` (managed Input Actions) | Writes move/jump into `PlayerInputData`. |
+| `PlayerInputSystem` | `SystemBase` (managed Input Actions) | Writes move/jump into `PlayerInputData`; writes no input while `GamePause` blocks gameplay input. |
+| `GamePauseSyncSystem` | initialization, `SystemBase` | Creates / destroys the `GamePausedTag` singleton to match `GamePause.IsPaused`. |
 | `PlayerMovementSystem` | simulation | Accelerates the player from input; emits `jumpEvent`. |
 | `MoveToSystem` | simulation | Accelerates seekers toward `MoveToTarget` on XZ. |
 | `FollowPlayerSystem` | before `MoveToSystem` | Sets follower targets to the player XZ. |
@@ -145,12 +152,12 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 
 | System | Group / notes | What it does |
 |--------|---------------|----------------|
-| `ConeAttackSystem` | after transforms | Spawns cone-attack prefab when a matching hurtbox is in arc. |
-| `TargetedAttackSystem` | after transforms | Spawns attack prefab at closest matching hurtbox in range. |
+| `ConeAttackSystem` | after transforms | Spawns cone-attack prefab when a matching hurtbox is in arc. Skips while `GamePausedTag` exists. |
+| `TargetedAttackSystem` | after transforms | Spawns attack prefab at closest matching hurtbox in range. Skips while `GamePausedTag` exists. |
 | `DirectDamageSystem` | after targeted attack, before event enable | Emits `damageEvent` from `AttackSpawnContext`, then destroys self. |
 | `CombatColliderFollowOwnerSystem` | fixed-step, first | Re-applies baked local offset on kinematic hit/hurt bodies. |
 | `HitboxTriggerSystem` | physics simulation | Overlap hitbox→hurtbox → `damageEvent` + invuln TTL records. |
-| `BulletPatternSystem` | after transforms | Fires fan / ring / spiral volleys of bullet prefabs at the closest matching hurtbox in range; sets `HitboxOwner` to the shooter. |
+| `BulletPatternSystem` | after transforms | Fires fan / ring / spiral volleys of bullet prefabs at the closest matching hurtbox in range; sets `HitboxOwner` to the shooter. Skips while `GamePausedTag` exists. |
 | `BulletMoveSystem` | fixed-step, before physics | Integrates `BulletData` (accel, cap, turn) into `PhysicsVelocity` or `LocalTransform`. |
 | `BulletHitSystem` | physics simulation, after `HitboxTriggerSystem` | Zeroes TTL and strips `HitboxData` on destroy-on-hit bullets that overlap a hurtbox. |
 | `DamageEventLoggerSystem` | after event enable | Debug-logs enabled damage events (the only damage log). |

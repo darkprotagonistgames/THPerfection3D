@@ -199,12 +199,12 @@ MonoBehaviour:
   GridColor: {r: 0.20784314, g: 0.21568628, b: 0.18431373, a: 1}
   PlayerColor: {r: 0.95686275, g: 0.8901961, b: 0.69803923, a: 1}
   GridSpacingPixels: 32
-  BlipRadiusPixels: 6
+  BlipRadiusPixels: 2
   MinBlipBrightness: 0.5
   FilterFlags: -1
   FollowPlayer: 1
   WorldCenterXZ: {x: 0, y: 0}
-  WorldHalfExtent: 500
+  WorldHalfExtent: 2000
 --- !u!4 &603575831
 Transform:
   m_ObjectHideFlags: 0
