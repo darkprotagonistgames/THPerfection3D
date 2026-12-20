@@ -139,10 +139,10 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `DirectDamageSystem` | after targeted attack, before event enable | Emits `damageEvent` from `AttackSpawnContext`, then destroys self. |
 | `CombatColliderFollowOwnerSystem` | fixed-step, first | Re-applies baked local offset on kinematic hit/hurt bodies. |
 | `HitboxTriggerSystem` | physics simulation | Overlap hitbox→hurtbox → `damageEvent` + invuln TTL records. |
-| `DamageEventLoggerSystem` | after event enable | Debug-logs enabled damage events. |
-| `DamageHealthSystem` | after event enable | Subtracts damage from victim `Health`. |
-| `DeathFromHealthSystem` | after health | Emits `deathEvent` when victim health ≤ 0. |
-| `DeathSystem` | after event enable | Detaches `KeepAfterDeathTag` children, destroys dead hierarchy. |
+| `DamageEventLoggerSystem` | after event enable | Debug-logs enabled damage events (the only damage log). |
+| `DamageHealthSystem` | after event enable | Subtracts damage from victim `Health` (no logging). |
+| `DeathFromHealthSystem` | after health | Emits one `deathEvent` per victim per frame when health ≤ 0. |
+| `DeathSystem` | after event enable | Detaches `KeepAfterDeathTag` children, destroys dead hierarchy (once per entity per frame). |
 | `HurtboxInvulnerabilityCleanupSystem` | after TTL | Drops stale invuln buffer links. |
 | `SpawnInvulnerabilityCleanupSystem` | simulation, last | Removes spawn-invuln tags after one frame. |
 

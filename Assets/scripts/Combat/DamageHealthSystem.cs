@@ -1,9 +1,9 @@
 using THPerfection.GeneratedEvents;
 using Unity.Entities;
-using UnityEngine;
 
 /// <summary>
 /// Applies enabled <see cref="damageEvent"/> amounts to the victim's <see cref="Health"/>.
+/// Logging lives in <see cref="DamageEventLoggerSystem"/> only.
 /// </summary>
 [UpdateInGroup(typeof(SimulationSystemGroup))]
 [UpdateAfter(typeof(EnableAllEcsEventsSystem))]
@@ -28,9 +28,6 @@ public partial class DamageHealthSystem : SystemBase
             float damage = ev.ValueRO.amount;
             RefRW<Health> health = healthLookup.GetRefRW(victim);
             health.ValueRW.Value -= damage;
-
-            Debug.Log(
-                $"Damage victim={victim.Index} amount={damage} health={health.ValueRO.Value} weapon={ev.ValueRO.sourceType} target={ev.ValueRO.targetType}");
         }
-}
+    }
 }
