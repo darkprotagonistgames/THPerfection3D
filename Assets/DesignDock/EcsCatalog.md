@@ -58,7 +58,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `MainEntityCamera` | tag | Baked on the camera-rig/config entity; follow system mirrors the smoothed pose onto it when present. |
 | `WorldSurfaceBounds` | singleton | Playable XZ plane width/depth from origin. |
 | `HeatSignatureData` | data | Radar heat type, amount, and scatter size. |
-| `RadarRendererConfig` | singleton | Radar texture size, filter, palette colors, grid spacing, blip radius / minimum brightness, follow-player flag, world mapping. |
+| `RadarRendererConfig` | singleton | Radar texture size, filter, palette colors (background, grid, player, blip rim / mid / core), grid spacing, blip radius / minimum brightness, follow-player flag, world mapping. |
 
 ### Building layout
 
@@ -189,7 +189,7 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `SafeRandomSpawnerSystem` | simulation, first | Random XZ spawns avoiding spawn-protection spheres. |
 | `PlayerRoomCameraAnchorSystem` | after event enable, before cleanup | Enables room `CameraAnchor`s matching `playerRoomChangedEvent` room id. |
 | `CameraAnchorFollowSystem` | after Rukhanka, before transforms | Moves the GameObject camera toward the nearest enabled room anchor. |
-| `RadarRendererSystem` | `SystemBase` | Paints the radar texture: grid, a soft blip per in-range `HeatSignatureData` (out of range is skipped), and the player dot; centered on the player when `FollowPlayer` is set. |
+| `RadarRendererSystem` | `SystemBase` | Paints the radar texture: grid, a blip in three flat palette steps per in-range `HeatSignatureData` (out of range is skipped), and the player dot; centered on the player when `FollowPlayer` is set. |
 | `TtlSystem` | simulation | Counts down `TtlData` and destroys expired entities. |
 | `EnableAllEcsEventsSystem` | generated | Sets `Enabled` on new frame-event entities. |
 | `CleanupAllEcsEventsSystem` | generated, after enable | Destroys enabled frame-event entities. |

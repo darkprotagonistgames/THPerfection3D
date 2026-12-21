@@ -1,3 +1,4 @@
+using THPerfection.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -6,7 +7,7 @@ namespace THPerfection.Rounds
     /// <summary>
     /// Placeholder IMGUI for the omen choice: three omens shown, click one (or press its weapon key,
     /// Attack1–Attack3 / keys 1–3) to discard, the remaining two stay active. Replace with real UI later
-    /// (palette rules apply then).
+    /// (palette rules apply then). Drawn with <see cref="PaletteGui"/> styles so it stays on palette.
     /// </summary>
     [DisallowMultipleComponent]
     [RequireComponent(typeof(RoundDirector))]
@@ -99,16 +100,17 @@ namespace THPerfection.Rounds
             float y = Screen.height * 0.5f - cardH * 0.5f;
 
             GUI.Label(new Rect(x, y - 30f, totalW, 24f),
-                $"Round {_rounds.RoundIndex}: discard one omen (click or press 1-3). The other two shape this round's events.");
+                $"Round {_rounds.RoundIndex}: discard one omen (click or press 1-3). The other two shape this round's events.",
+                PaletteGui.Label);
 
             for (int i = 0; i < omens.Count; i++)
             {
                 OmenDefinition omen = omens[i];
                 var rect = new Rect(x + i * (cardW + gap), y, cardW, cardH);
-                GUI.Box(rect, omen.Label);
-                GUI.Label(new Rect(rect.x + 8f, rect.y + 24f, cardW - 16f, cardH - 64f), omen.Description);
+                GUI.Box(rect, omen.Label, PaletteGui.Panel);
+                GUI.Label(new Rect(rect.x + 8f, rect.y + 24f, cardW - 16f, cardH - 64f), omen.Description, PaletteGui.Secondary);
 
-                if (GUI.Button(new Rect(rect.x + 8f, rect.yMax - 34f, cardW - 16f, 26f), i < DiscardActionNames.Length ? $"Discard [{i + 1}]" : "Discard"))
+                if (GUI.Button(new Rect(rect.x + 8f, rect.yMax - 34f, cardW - 16f, 26f), i < DiscardActionNames.Length ? $"Discard [{i + 1}]" : "Discard", PaletteGui.Button))
                     _rounds.DiscardOmen(i);
             }
         }
@@ -128,13 +130,13 @@ namespace THPerfection.Rounds
 
             float height = 60f + r.AppliedLog.Count * 22f;
             var area = new Rect(StatusPosition.x, StatusPosition.y, 400f, height);
-            GUI.Box(area, GUIContent.none);
+            GUI.Box(area, GUIContent.none, PaletteGui.Panel);
             GUILayout.BeginArea(new Rect(area.x + 8f, area.y + 6f, area.width - 16f, area.height - 12f));
-            GUILayout.Label($"Round {r.RoundIndex} | omens: {kept}");
+            GUILayout.Label($"Round {r.RoundIndex} | omens: {kept}", PaletteGui.Label);
             for (int i = 0; i < r.AppliedLog.Count; i++)
-                GUILayout.Label(r.AppliedLog[i]);
+                GUILayout.Label(r.AppliedLog[i], PaletteGui.Secondary);
 
-            if (ShowNextRoundButton && GUILayout.Button("Next round", GUILayout.Width(120f)))
+            if (ShowNextRoundButton && GUILayout.Button("Next round", PaletteGui.Button, GUILayout.Width(120f)))
                 _rounds.BeginRound();
             GUILayout.EndArea();
         }

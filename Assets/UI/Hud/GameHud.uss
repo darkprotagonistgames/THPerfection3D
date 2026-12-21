@@ -1,5 +1,6 @@
 /* Game side panels. Colors: Lu + Neutral palettes only (Assets/DesignDock/FactionPaletteRules.md).
-   Lu BG #241718 #3B2322 #5A3430 | Lu FG #D46A3A #F0C06A #F4E3B2 | Neutral FG #8A816B #B4AA8B */
+   Lu BG #241718 #3B2322 #5A3430 | Lu FG #D46A3A #F0C06A #F4E3B2 | Neutral BG #1E1F1B #575548 | Neutral FG #8A816B #B4AA8B
+   No opacity or alpha blending: every pixel uses one of these colors. */
 
 .hud-root {
     position: absolute;
@@ -259,12 +260,18 @@
     border-color: rgb(240, 192, 106);
 }
 
+/* Empty slot: flat dim palette colors instead of fading. */
 .hand-slot--empty {
-    opacity: 0.35;
+    background-color: rgb(36, 23, 24);
+    border-color: rgb(59, 35, 34);
 }
 
 .hand-slot--empty:hover {
-    border-color: rgb(90, 52, 48);
+    border-color: rgb(59, 35, 34);
+}
+
+.hand-slot--empty .hand-slot-key {
+    color: rgb(87, 85, 72);
 }
 
 .hand-slot .card-icon {

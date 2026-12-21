@@ -195,6 +195,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: THPerfection3D::RadarConfigAuthoring
   MapSizePixels: 512
   TargetColor: {r: 0.9411765, g: 0.7529412, b: 0.41568628, a: 1}
+  BlipMidColor: {r: 0.83137256, g: 0.41568628, b: 0.22745098, a: 1}
+  BlipRimColor: {r: 0.3529412, g: 0.20392157, b: 0.1882353, a: 1}
   BackgroundColor: {r: 0.11764706, g: 0.12156863, b: 0.105882354, a: 1}
   GridColor: {r: 0.20784314, g: 0.21568628, b: 0.18431373, a: 1}
   PlayerColor: {r: 0.95686275, g: 0.8901961, b: 0.69803923, a: 1}

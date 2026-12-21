@@ -4,8 +4,8 @@ using Unity.Transforms;
 using UnityEngine;
 
 /// <summary>
-/// Managed system that paints a <see cref="Texture2D"/> radar each frame: a grid background, a soft
-/// round blip for every <see cref="HeatSignatureData"/> entity in range, and a dot for the player.
+/// Managed system that paints a <see cref="Texture2D"/> radar each frame: a grid background, a round
+/// blip in three flat palette steps for every <see cref="HeatSignatureData"/> entity in range, and a dot for the player.
 /// The view is centered on the player when <see cref="RadarRendererConfig.FollowPlayer"/> is set.
 /// Uses <see cref="SystemBase"/> (class) so that managed fields like Texture2D and arrays
 /// are kept alive across frames. <see cref="ISystem"/> is a struct and cannot safely
@@ -18,6 +18,10 @@ using UnityEngine;
 public partial class RadarRendererSystem : SystemBase
 {
     private const int PlayerDotRadius = 6;
+
+    /// <summary>Blip brightness below this draws the rim color, below <see cref="MidMaxBrightness"/> the mid color, else the core.</summary>
+    private const float RimMaxBrightness = 0.66f;
+    private const float MidMaxBrightness = 0.85f;
     private const int GridLineWidth   = 2;
 
     private int       _allocatedSize;
@@ -141,8 +145,11 @@ public partial class RadarRendererSystem : SystemBase
                 float heat = _heatGrid[row + x];
                 if (heat > 0f)
                 {
+                    // Flat palette steps (rim, mid, core), never a blend, so every pixel stays on palette.
                     float t = math.lerp(config.MinBlipBrightness, 1f, heat * invMax);
-                    _pixels[row + x] = Color32.Lerp(config.BackgroundColor, config.TargetColor, t);
+                    _pixels[row + x] = t < RimMaxBrightness ? config.BlipRimColor
+                        : t < MidMaxBrightness ? config.BlipMidColor
+                        : config.TargetColor;
                 }
                 else
                 {
@@ -192,7 +199,7 @@ public partial class RadarRendererSystem : SystemBase
         _pixels   = new Color32[mapSize * mapSize];
         _texture  = new Texture2D(mapSize, mapSize, TextureFormat.RGBA32, false)
         {
-            filterMode = FilterMode.Bilinear,
+            filterMode = FilterMode.Point, // no smoothing: scaling must not invent in-between colors
             wrapMode   = TextureWrapMode.Clamp,
         };
 

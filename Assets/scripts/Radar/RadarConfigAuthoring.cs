@@ -14,8 +14,14 @@ public struct RadarRendererConfig : IComponentData
     /// <summary>Width and height of the radar texture in pixels.</summary>
     public int MapSizePixels;
 
-    /// <summary>Color of the hottest pixels.</summary>
+    /// <summary>Blip core color (the hottest pixels).</summary>
     public Color32 TargetColor;
+
+    /// <summary>Blip middle ring color.</summary>
+    public Color32 BlipMidColor;
+
+    /// <summary>Blip outer ring color.</summary>
+    public Color32 BlipRimColor;
 
     public Color32 BackgroundColor;
     public Color32 GridColor;
@@ -66,8 +72,14 @@ public class RadarConfigAuthoring : MonoBehaviour
     public int MapSizePixels = 512;
 
     [Header("Colors (see DesignDock/FactionPaletteRules.md)")]
-    [Tooltip("Color used for the hottest pixels on the radar. Default: Lu gold.")]
+    [Tooltip("Blip core, the hottest pixels. Default: Lu FG 2 gold.")]
     public Color TargetColor = new Color32(0xF0, 0xC0, 0x6A, 0xFF);
+
+    [Tooltip("Blip middle ring. Default: Lu FG 1 orange.")]
+    public Color BlipMidColor = new Color32(0xD4, 0x6A, 0x3A, 0xFF);
+
+    [Tooltip("Blip outer ring. Default: Lu BG 3.")]
+    public Color BlipRimColor = new Color32(0x5A, 0x34, 0x30, 0xFF);
 
     [Tooltip("Default: Neutral BG 1.")]
     public Color BackgroundColor = new Color32(0x1E, 0x1F, 0x1B, 0xFF);
@@ -88,7 +100,7 @@ public class RadarConfigAuthoring : MonoBehaviour
     public int BlipRadiusPixels = 6;
 
     [Range(0f, 1f)]
-    [Tooltip("Brightness floor for any heated pixel, so a crowd cannot hide a lone blip.")]
+    [Tooltip("Brightness floor for any heated pixel, so a crowd cannot hide a lone blip. Brightness picks the rim, mid or core color.")]
     public float MinBlipBrightness = 0.5f;
 
     [Header("World mapping")]
@@ -114,6 +126,8 @@ public class RadarConfigAuthoring : MonoBehaviour
                 FilterFlags       = authoring.FilterFlags,
                 MapSizePixels     = math.max(1, authoring.MapSizePixels),
                 TargetColor       = authoring.TargetColor,
+                BlipMidColor      = authoring.BlipMidColor,
+                BlipRimColor      = authoring.BlipRimColor,
                 BackgroundColor   = authoring.BackgroundColor,
                 GridColor         = authoring.GridColor,
                 PlayerColor       = authoring.PlayerColor,
