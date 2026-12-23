@@ -50,6 +50,8 @@ At the **start of each round** (between gameplay sections or as defined by mode 
 2. The player **discards one** omen.
 3. The **remaining pair** defines (or strongly biases) which **events** are possible or **more probable** for that round.
 
+**Omen deck:** offers are drawn from a deck. The discarded omen is shuffled back in right away; the kept pair goes to a used pile. When a draw finds the deck empty, even partway through an offer, the used pile is shuffled back in and the draw continues. A new run starts with a full deck.
+
 Implications for implementation:
 
 - Omen definitions should encode **compatibility** or **weighting** toward event categories, not only flavor text.

@@ -39,7 +39,7 @@ namespace THPerfection.Rounds
 
         BuildingRunDirector _building;
         readonly List<RoundRecord> _history = new();
-        readonly List<OmenDefinition> _omenDeck = new();
+        readonly OmenDeck _omenDeck = new();
         RoundRecord _current;
         bool _beginPending;
         Entity _stateEntity;
@@ -50,10 +50,11 @@ namespace THPerfection.Rounds
         public IReadOnlyList<RoundRecord> History => _history;
         /// <summary>
         /// Omen cards still in the deck. Each round draws its offer from here; the discarded omen goes
-        /// back in, the kept (used) pair does not. Refilled from <see cref="OmenPool"/> when a run starts.
+        /// back in, the kept (used) pair waits until the deck runs out and is reshuffled.
+        /// Refilled from <see cref="OmenPool"/> when a run starts.
         /// </summary>
-        public IReadOnlyList<OmenDefinition> OmenDeck => _omenDeck;
-        public int OmensRemaining => _omenDeck.Count;
+        public IReadOnlyList<OmenDefinition> OmenDeck => _omenDeck.DrawPile;
+        public int OmensRemaining => _omenDeck.DrawPile.Count;
 
         public IReadOnlyList<OmenDefinition> OfferedOmens =>
             _current != null ? _current.Offered : (IReadOnlyList<OmenDefinition>)Array.Empty<OmenDefinition>();
@@ -68,15 +69,7 @@ namespace THPerfection.Rounds
         }
 
         /// <summary>Refills the omen deck with every distinct omen in <see cref="OmenPool"/>.</summary>
-        public void ResetOmenDeck()
-        {
-            _omenDeck.Clear();
-            foreach (OmenDefinition omen in OmenPool)
-            {
-                if (omen != null && !_omenDeck.Contains(omen))
-                    _omenDeck.Add(omen);
-            }
-        }
+        public void ResetOmenDeck() => _omenDeck.Reset(OmenPool);
 
         void OnValidate()
         {
@@ -172,15 +165,13 @@ namespace THPerfection.Rounds
                 RoundIndex = index,
                 Seed       = RoundRoller.SeedFor(_building.RunSeed, index, 0x0A11CE),
             };
-            record.Offered.AddRange(RoundRoller.DrawOmens(_omenDeck, RoundRoller.SeedFor(record.Seed, index, 1)));
-            foreach (OmenDefinition offered in record.Offered)
-                _omenDeck.Remove(offered);
+            record.Offered.AddRange(_omenDeck.Draw(RoundRoller.SeedFor(record.Seed, index, 1)));
 
             _current = record;
             _history.Add(record);
 
             if (record.Offered.Count < RoundRoller.OmensOffered)
-                Debug.LogWarning($"[RoundDirector] Only {record.Offered.Count} omens left in the omen deck.");
+                Debug.LogWarning($"[RoundDirector] Only {record.Offered.Count} omens to offer, even after a reshuffle. Add more to OmenPool.");
 
             Phase = RoundPhase.ChoosingOmen;
             SyncOmenPause();
@@ -220,9 +211,10 @@ namespace THPerfection.Rounds
                     record.Kept.Add(record.Offered[i]);
             }
 
-            // The discarded omen goes back into the deck; the kept pair is used up.
-            if (record.Discarded != null && !_omenDeck.Contains(record.Discarded))
-                _omenDeck.Add(record.Discarded);
+            // The discarded omen goes back into the deck; the kept pair waits for a reshuffle.
+            _omenDeck.Discard(record.Discarded);
+            foreach (OmenDefinition kept in record.Kept)
+                _omenDeck.Use(kept);
 
             Phase = RoundPhase.ApplyingEvents;
             record.RolledEvents.AddRange(RoundRoller.RollEvents(
