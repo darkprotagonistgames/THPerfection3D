@@ -10,6 +10,7 @@ Central design reference for this Unity project. Agents and contributors should 
 | [EcsCatalog.md](EcsCatalog.md) | Custom ECS components and systems implemented under `Assets/` |
 | [LevelGenPlan.md](LevelGenPlan.md) | Procedural office building; **BuildingRunDirector**; per-room evaluator SOs; ECS simulates after spawn |
 | [SpatialOccupancyPlan.md](SpatialOccupancyPlan.md) | Post-beta: per-entity grid cell + room tracking from transforms, `IEnableableComponent` change signals, pathfinding and camera hooks |
+| [VisualNovelScenes.md](VisualNovelScenes.md) | Adding visual novel scenes: pages, triggers, repeat rules, and the player progress file |
 
 **Short summary:** Gameplay is active top-down bullet hell on a map where all entities simulate. Runs advance in **rounds**. Each round the player keeps **two of three omens**, which shape **event** probability; events add spawns, locations, etc. **Nothing is wiped between rounds**—the world accumulates.
 

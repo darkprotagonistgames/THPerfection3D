@@ -8,6 +8,8 @@ public enum PauseReason
     None       = 0,
     Menu       = 1 << 0,
     OmenChoice = 1 << 1,
+    /// <summary>A visual novel scene is playing or about to open.</summary>
+    Scene      = 1 << 2,
 }
 
 /// <summary>

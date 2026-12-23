@@ -24,6 +24,8 @@ namespace THPerfection.Rounds
         InputSystem_Actions _actions;
         readonly InputAction[] _discardActions = new InputAction[DiscardActionNames.Length];
 
+        static bool IsCovered => GamePause.IsPausedFor(PauseReason.Menu | PauseReason.Scene);
+
         void Awake() => _rounds = GetComponent<RoundDirector>();
 
         void OnEnable()
@@ -51,8 +53,8 @@ namespace THPerfection.Rounds
             if (_rounds == null || _actions == null || _rounds.Phase != RoundPhase.ChoosingOmen)
                 return;
 
-            // The pause menu sits on top of the omen choice; keys wait until it closes.
-            if (GamePause.IsPausedFor(PauseReason.Menu))
+            // The pause menu and visual novel scenes sit on top of the omen choice; keys wait until they close.
+            if (IsCovered)
                 return;
 
             for (int i = 0; i < _discardActions.Length && i < _rounds.OfferedOmens.Count; i++)
@@ -75,7 +77,7 @@ namespace THPerfection.Rounds
             if (_rounds == null)
                 return;
 
-            if (GamePause.IsPausedFor(PauseReason.Menu))
+            if (IsCovered)
                 return;
 
             switch (_rounds.Phase)

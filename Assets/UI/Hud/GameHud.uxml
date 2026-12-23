@@ -17,7 +17,19 @@
         </ui:VisualElement>
 
         <!-- Middle: game view shows through -->
-        <ui:VisualElement name="game-view" class="game-view" picking-mode="Ignore" />
+        <ui:VisualElement name="game-view" class="game-view" picking-mode="Ignore">
+            <!-- Visual novel scene: hidden until VisualNovelView opens it -->
+            <ui:VisualElement name="scene-panel" class="scene-panel">
+                <ui:VisualElement class="scene-image-area" picking-mode="Ignore">
+                    <ui:VisualElement name="scene-image" class="scene-image" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="scene-text-area" picking-mode="Ignore">
+                    <ui:Label name="scene-speaker" class="scene-speaker" picking-mode="Ignore" />
+                    <ui:Label name="scene-text" class="scene-text" picking-mode="Ignore" />
+                    <ui:Label text="CONTINUE [Space]" class="scene-continue" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
 
         <!-- Right panel: counters, health, equipped weapon, hand -->
         <ui:VisualElement name="right-panel" class="side-panel side-panel--right">

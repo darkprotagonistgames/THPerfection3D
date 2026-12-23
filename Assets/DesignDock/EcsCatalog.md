@@ -111,7 +111,13 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 
 | Type | Kind | What it does |
 |------|------|----------------|
-| `GamePausedTag` | singleton tag | Exists while `GamePause` is paused (pause menu or omen pick); attack and bullet-pattern systems early-out on it. |
+| `GamePausedTag` | singleton tag | Exists while `GamePause` is paused (pause menu, omen pick or visual novel scene); attack and bullet-pattern systems early-out on it. |
+
+### Visual novel
+
+| Type | Kind | What it does |
+|------|------|----------------|
+| `EnemyKind` | data | Fixed enemy type id, baked by `EnemyKindAuthoring`; used to notice the first time a type is on screen. |
 
 ### Generated frame events (`THPerfection.GeneratedEvents`)
 
@@ -193,6 +199,7 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `TtlSystem` | simulation | Counts down `TtlData` and destroys expired entities. |
 | `EnableAllEcsEventsSystem` | generated | Sets `Enabled` on new frame-event entities. |
 | `CleanupAllEcsEventsSystem` | generated, after enable | Destroys enabled frame-event entities. |
+| `VisualNovelTriggerSystem` | after event enable, before `DeathSystem`, `SystemBase` | Reports player death, room entry and newly visible `EnemyKind`s to `VisualNovelDirector`. |
 | `JumpEventLoggerSystem` | between enable and cleanup | Debug-logs enabled jump events. |
 
 ---
@@ -203,6 +210,7 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 - **`EcsSpawnBridge`** (MonoBehaviour) consumes `SpawnRequest` and instantiates registered prefabs.
 - **`PlayerInventoryManager`** (MonoBehaviour) reads the weapon catalog and spawns the active weapon entity.
 - **`RoundDirector`** (MonoBehaviour on `BuildingRunDirector`) runs the omen round cycle: offers three omens, applies the discard, rolls events from the kept pair, expands rooms and bulk-spawns enemy entities. No ECS system owns rounds.
+- **`VisualNovelDirector`** (MonoBehaviour, spawns itself) queues and plays visual novel scenes while the game is paused. See [VisualNovelScenes.md](VisualNovelScenes.md).
 - **`BuildingLayoutEcsBridge`** (MonoBehaviour on `BuildingRunDirector`) commits `BuildingRunState` into the layout singleton and room entities.
 - **`CameraAnchorAuthoring`** (on room prefab children) bakes disabled room camera anchors; instance id stamped at spawn.
 - **`RoomIdDebugOverlay`** (MonoBehaviour) optionally draws room instance ids at each layout cell center in the Game view (`drawRoomIds`).

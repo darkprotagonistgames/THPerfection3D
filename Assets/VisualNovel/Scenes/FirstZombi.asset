@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8cfb549e61bf70d41a3f29259670335e, type: 3}
+  m_Name: FirstZombi
+  m_EditorClassIdentifier: THPerfection3D::THPerfection.VisualNovel.VisualNovelScene
+  SceneId: first_zombi
+  Pages:
+  - Images:
+    - {fileID: 21300000, guid: bb1c0f5c8cae65b4e8e057c32c19ba76, type: 3}
+    - {fileID: 21300000, guid: 54f1aebdd8e4187428f44b561895e065, type: 3}
+    SecondsPerImage: 1.5
+    Speaker: ???
+    Text: Placeholder first-enemy scene. This page plays two images in a row.
+  - Images: []
+    SecondsPerImage: 1.5
+    Speaker: Lu
+    Text: This page has no image of its own, so the last one stays.
