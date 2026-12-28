@@ -24,6 +24,8 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `FollowPlayerTag` | tag | Keep `MoveToTarget` pointed at the player. |
 | `MoveToStatsReference` | data | Blob ref to shared accel / max speed for seek movement. |
 | `MoveToTarget` | data | XZ seek target and whether seeking is active. |
+| `NavAgent` | data | Routes to a target entity around walls: turn rate, spacing, current heading and speed fraction. |
+| `NavMap` | singleton | Building tile grid (`NavGrid`) plus one shared distance map (`NavField`) per target, up to 16; owned by `NavSteeringSystem`. |
 | `ActivePlayerWeaponTag` | tag | Currently equipped runtime weapon-system entity (one at a time). |
 | `PlayerWeaponCatalogTag` | tag | Baked singleton that owns the weapon prefab catalog. |
 | `PlayerWeaponPrefabEntry` | buffer | Weapon card id (`WeaponCardDefinition.Id`) → weapon-system prefab entity. |
@@ -147,7 +149,9 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `GamePauseSyncSystem` | initialization, `SystemBase` | Creates / destroys the `GamePausedTag` singleton to match `GamePause.IsPaused`. |
 | `PlayerMovementSystem` | simulation | Accelerates the player from input; emits `jumpEvent`. |
 | `MoveToSystem` | simulation | Accelerates seekers toward `MoveToTarget` on XZ. |
-| `FollowPlayerSystem` | before `MoveToSystem` | Sets follower targets to the player XZ. |
+| `FollowPlayerSystem` | before `MoveToSystem` | Sets follower targets to the player XZ, and the player as the `NavAgent` target. |
+| `NavSteeringSystem` | between `FollowPlayerSystem` and `MoveToSystem` | Rebuilds the nav grid on layout changes and distance maps when targets change tile; steers `NavAgent`s along smoothed routes and spaces out crowds. |
+| `NavVelocitySystem` | after `MoveToSystem`, before facing | Applies the `NavAgent` speed fraction and strips velocity that would cross a wall. |
 | `FaceVelocityRotationSystem` | after player + move-to | Faces model forward along XZ velocity (`-Z` convention) and clears angular velocity. |
 | `FloorPlaneBeforePhysicsSystem` | before physics | Pins floor-locked characters to floor Y, clears vertical and angular velocity, uprights yaw. |
 | `FloorPlaneContactSystem` | after contacts, before jacobians | Flattens or disables vertical contacts on floor-locked bodies. |
@@ -214,4 +218,5 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 - **`BuildingLayoutEcsBridge`** (MonoBehaviour on `BuildingRunDirector`) commits `BuildingRunState` into the layout singleton and room entities.
 - **`CameraAnchorAuthoring`** (on room prefab children) bakes disabled room camera anchors; instance id stamped at spawn.
 - **`RoomIdDebugOverlay`** (MonoBehaviour) optionally draws room instance ids at each layout cell center in the Game view (`drawRoomIds`).
+- **`NavDebugOverlay`** (editor only, menu `THPerfection/Navigation/Show Nav Overlay`) draws walkable tiles and routes in the Scene view during Play mode.
 - **`MoveToStats` / `SpawnConfigBlob` / `BuildingLayoutBlob`** are blob payloads referenced by components, not `IComponentData`.

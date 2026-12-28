@@ -4,7 +4,8 @@ using Unity.Mathematics;
 using Unity.Transforms;
 
 /// <summary>
-/// Writes the player XZ position into <see cref="MoveToTarget"/> for followers.
+/// Writes the player XZ position into <see cref="MoveToTarget"/> for followers, and makes the
+/// player the <see cref="NavAgent.Target"/> of followers that route around walls.
 /// </summary>
 [BurstCompile]
 [UpdateBefore(typeof(MoveToSystem))]
@@ -28,6 +29,7 @@ public partial struct FollowPlayerSystem : ISystem
         float2 playerPosition = TopDownPlane.FromPosition(playerTransform.Position);
 
         new FollowPlayerJob { PlayerPosition = playerPosition }.ScheduleParallel();
+        new FollowPlayerRouteJob { Player = playerEntity }.ScheduleParallel();
     }
 
     [BurstCompile]
@@ -39,6 +41,18 @@ public partial struct FollowPlayerSystem : ISystem
         {
             moveToTarget.TargetPosition = PlayerPosition;
             moveToTarget.IsActive = true;
+        }
+    }
+
+    [BurstCompile]
+    [WithAll(typeof(FollowPlayerTag))]
+    public partial struct FollowPlayerRouteJob : IJobEntity
+    {
+        public Entity Player;
+
+        public void Execute(ref NavAgent agent)
+        {
+            agent.Target = Player;
         }
     }
 }

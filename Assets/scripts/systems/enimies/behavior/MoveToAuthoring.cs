@@ -1,4 +1,5 @@
 using Unity.Entities;
+using Unity.Mathematics;
 using UnityEngine;
 
 /// <summary>
@@ -18,6 +19,16 @@ public class MoveToAuthoring : MonoBehaviour
 
     [Tooltip("When enabled, this entity will automatically follow the player via FollowPlayerSystem.")]
     public bool FollowPlayer = false;
+
+    [Header("Navigation")]
+    [Tooltip("When enabled, this entity routes around walls and through doorways instead of moving in a straight line.")]
+    public bool RespectMapLayout = false;
+
+    [Tooltip("Fastest turn while routing (degrees/s). Lower values make wider curves.")]
+    [Min(1f)] public float TurnRate = 360f;
+
+    [Tooltip("Distance to keep from other routed entities and from the target (units, up to 30).")]
+    [Range(0f, 30f)] public float Spacing = 18f;
 
     public class Baker : Baker<MoveToAuthoring>
     {
@@ -43,6 +54,15 @@ public class MoveToAuthoring : MonoBehaviour
 
             if (authoring.FollowPlayer)
                 AddComponent(entity, new FollowPlayerTag());
+
+            if (authoring.RespectMapLayout)
+            {
+                AddComponent(entity, new NavAgent
+                {
+                    TurnRate = math.radians(authoring.TurnRate),
+                    Spacing = authoring.Spacing,
+                });
+            }
         }
     }
 }

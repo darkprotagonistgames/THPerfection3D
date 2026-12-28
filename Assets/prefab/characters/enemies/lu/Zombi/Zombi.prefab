@@ -135,6 +135,9 @@ MonoBehaviour:
   Acceleration: 2000
   MaxMoveSpeed: 50
   FollowPlayer: 1
+  RespectMapLayout: 1
+  TurnRate: 360
+  Spacing: 18
 --- !u!114 &4578532907354468530
 MonoBehaviour:
   m_ObjectHideFlags: 0

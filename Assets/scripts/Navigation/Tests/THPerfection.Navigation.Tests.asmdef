@@ -1,0 +1,27 @@
+{
+    "name": "THPerfection.Navigation.Tests",
+    "rootNamespace": "THPerfection.Navigation.Tests",
+    "references": [
+        "THPerfection3D",
+        "THPerfection.LevelGen",
+        "Unity.Entities",
+        "Unity.Physics",
+        "Unity.Transforms",
+        "Unity.Mathematics",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}
