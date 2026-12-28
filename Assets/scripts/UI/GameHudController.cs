@@ -34,6 +34,7 @@ namespace THPerfection.UI
         Label _radarEmpty;
         Label _omensValue;
         Label _inventoryValue;
+        Label _coinsValue;
         Label _healthValue;
         VisualElement _healthFill;
         Label _equippedName;
@@ -50,6 +51,7 @@ namespace THPerfection.UI
         Texture2D _shownRadar;
         int _shownOmens = int.MinValue;
         int _shownInventory = int.MinValue;
+        int _shownCoins = int.MinValue;
         float _shownHealth = float.NaN;
         float _shownMaxHealth = float.NaN;
         WeaponCardDefinition _shownEquipped;
@@ -87,6 +89,7 @@ namespace THPerfection.UI
             _radarImage = root.Q<VisualElement>("radar-image");
             _radarEmpty = root.Q<Label>("radar-empty");
             _inventoryValue = root.Q<Label>("inventory-value");
+            _coinsValue = root.Q<Label>("coins-value");
             _healthValue = root.Q<Label>("health-value");
             _healthFill = root.Q<VisualElement>("health-fill");
             _equippedName = root.Q<Label>("equipped-name");
@@ -135,6 +138,7 @@ namespace THPerfection.UI
             _shownRadar = null;
             _shownOmens = int.MinValue;
             _shownInventory = int.MinValue;
+            _shownCoins = int.MinValue;
             _shownHealth = float.NaN;
             _shownMaxHealth = float.NaN;
             _equippedInitialised = false;
@@ -174,6 +178,12 @@ namespace THPerfection.UI
             {
                 _shownInventory = cards;
                 _inventoryValue.text = cards.ToString("00");
+            }
+
+            if (RunWallet.Coins != _shownCoins)
+            {
+                _shownCoins = RunWallet.Coins;
+                _coinsValue.text = _shownCoins.ToString("00");
             }
         }
 
@@ -284,7 +294,7 @@ namespace THPerfection.UI
             initials.text = card != null && sprite == null ? Initials(card.Label) : string.Empty;
         }
 
-        static string Initials(string label)
+        public static string Initials(string label)
         {
             if (string.IsNullOrWhiteSpace(label))
                 return "?";

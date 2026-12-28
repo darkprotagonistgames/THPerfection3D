@@ -10,6 +10,8 @@ public enum PauseReason
     OmenChoice = 1 << 1,
     /// <summary>A visual novel scene is playing or about to open.</summary>
     Scene      = 1 << 2,
+    /// <summary>The player left the building: omen draw, store and map expansion are running.</summary>
+    MapExit    = 1 << 3,
 }
 
 /// <summary>

@@ -190,7 +190,7 @@ For each iteration:
    - Skip if `weight <= 0`.
 3. **Weighted random** among all candidates.
 4. **Commit**: write cells, connect main door (remove both sides from frontier), enqueue other open outward edges.
-5. On repeated failure for a doorway, mark **dead** (becomes `Closed` at end of pass).
+5. On repeated failure for a doorway, mark **dead** (not retried in this pass). Doors are classified from the finished layout, so a dead doorway that leads outside is still `Open`.
 
 **Placement validity (hard zero in base class):**
 
@@ -223,8 +223,8 @@ For each room instance, classify every outward socket:
 | State | Meaning |
 |-------|---------|
 | `Connected` | Mated with another room this pass |
-| `Closed` | Unused frontier or faces void after budget — **prefab shows closed door / wall** |
-| `Open` | Reserved for future expansion — **closed visually during gameplay**; shown open again during the next spawn/expansion pass (`BuildingRunDirector.EnterSpawningDoorPhase`) |
+| `Closed` | Faces a wall, or a gap that rooms fully enclose; solid — **prefab shows closed door / wall** |
+| `Open` | Leads outside the building (the empty cell beyond connects to the edge of the map). **Shown open and passable**; walking out starts the map exit. Still an attachment point for the next expansion |
 
 Persist `RoomInstance` + `DoorStates` to run state. Spawn prefabs with `RoomInstancePayload`.
 

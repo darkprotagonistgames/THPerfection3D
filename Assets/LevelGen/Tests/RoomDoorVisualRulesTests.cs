@@ -5,11 +5,11 @@ namespace THPerfection.LevelGen.Tests
     public sealed class RoomDoorVisualRulesTests
     {
         [Test]
-        public void Gameplay_showsOnlyConnectedDoorsOpen()
+        public void Gameplay_showsConnectedAndOutsideDoorsOpen()
         {
             Assert.IsTrue(RoomDoorVisualRules.ShouldShowOpen(
                 CellDoorState.Connected, RoomDoorVisualPhase.Gameplay));
-            Assert.IsFalse(RoomDoorVisualRules.ShouldShowOpen(
+            Assert.IsTrue(RoomDoorVisualRules.ShouldShowOpen(
                 CellDoorState.Open, RoomDoorVisualPhase.Gameplay));
             Assert.IsFalse(RoomDoorVisualRules.ShouldShowOpen(
                 CellDoorState.Closed, RoomDoorVisualPhase.Gameplay));

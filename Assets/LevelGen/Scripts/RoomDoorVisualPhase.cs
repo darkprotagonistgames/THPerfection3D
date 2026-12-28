@@ -1,7 +1,7 @@
 namespace THPerfection.LevelGen
 {
     /// <summary>
-    /// Whether spawned room doors reflect gameplay (closed frontiers) or an active spawn/expansion pass.
+    /// Whether the run is in gameplay or in an active spawn/expansion pass. Doors look the same in both.
     /// Logical <see cref="CellDoorState"/> on <see cref="RoomInstance"/> is unchanged.
     /// </summary>
     public enum RoomDoorVisualPhase
@@ -13,13 +13,10 @@ namespace THPerfection.LevelGen
     public static class RoomDoorVisualRules
     {
         /// <summary>
-        /// Connected passages stay open in both phases. Open frontier edges show open only while spawning.
+        /// Doors to other rooms and doors to the outside show open. Closed doors never do.
+        /// Collision follows the same rule, so a door that looks open can be walked through.
         /// </summary>
         public static bool ShouldShowOpen(CellDoorState logical, RoomDoorVisualPhase phase) =>
-            phase switch
-            {
-                RoomDoorVisualPhase.Spawning => logical is CellDoorState.Open or CellDoorState.Connected,
-                _ => logical == CellDoorState.Connected,
-            };
+            logical != CellDoorState.Closed;
     }
 }

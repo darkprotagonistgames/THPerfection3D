@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Unity.Mathematics;
 
 namespace THPerfection.LevelGen
@@ -88,6 +89,46 @@ namespace THPerfection.LevelGen
                 return false;
 
             return GridTransforms.HasDoor(occupied.Doors, GridTransforms.Opposite(side));
+        }
+
+        /// <summary>
+        /// Empty cells around the building, out to one cell past its bounds, that can be reached from
+        /// beyond the building's edge. Empty cells fully enclosed by rooms are left out.
+        /// </summary>
+        public static HashSet<int2> FindOutsideCells(FloorGrid grid)
+        {
+            var outside = new HashSet<int2>();
+            int2 min = int.MaxValue;
+            int2 max = int.MinValue;
+            foreach (int2 cell in grid.Cells.Keys)
+            {
+                min = math.min(min, cell);
+                max = math.max(max, cell);
+            }
+
+            if (min.x > max.x)
+                return outside;
+
+            min -= 1;
+            max += 1;
+            var pending = new Stack<int2>();
+            pending.Push(min);
+            outside.Add(min);
+            while (pending.Count > 0)
+            {
+                int2 cell = pending.Pop();
+                foreach (DoorSide side in new[] { DoorSide.North, DoorSide.East, DoorSide.South, DoorSide.West })
+                {
+                    int2 next = cell + GridTransforms.Direction(side);
+                    if (math.any(next < min) || math.any(next > max) || grid.IsOccupied(next))
+                        continue;
+
+                    if (outside.Add(next))
+                        pending.Push(next);
+                }
+            }
+
+            return outside;
         }
 
         public static bool TryValidate(

@@ -125,6 +125,115 @@
     color: rgb(180, 170, 139);
 }
 
+/* Card store: covers the game view while it is open */
+.store-panel {
+    position: absolute;
+    left: 0; top: 0; right: 0; bottom: 0;
+    display: none;
+    background-color: rgb(36, 23, 24);
+    padding: 40px 48px;
+}
+
+.store-header {
+    justify-content: space-between;
+}
+
+.store-coins {
+    font-size: 22px;
+    -unity-font-style: bold;
+    color: rgb(240, 192, 106);
+}
+
+.store-cards {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+}
+
+.store-card {
+    flex-basis: 0;
+    flex-grow: 1;
+    max-width: 280px;
+    height: 440px;
+    margin: 0 12px;
+    padding: 16px;
+    align-items: center;
+    background-color: rgb(59, 35, 34);
+    border-width: 2px;
+    border-color: rgb(90, 52, 48);
+}
+
+.store-card:hover {
+    border-color: rgb(240, 192, 106);
+}
+
+.store-card-icon {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 14px;
+}
+
+.store-card-name {
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(244, 227, 178);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.store-card-kind {
+    font-size: 15px;
+    color: rgb(180, 170, 139);
+    margin-bottom: 10px;
+}
+
+.store-card-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    overflow: hidden;
+    font-size: 16px;
+    color: rgb(180, 170, 139);
+    white-space: normal;
+    -unity-text-align: upper-center;
+}
+
+.store-card-price {
+    font-size: 20px;
+    -unity-font-style: bold;
+    color: rgb(240, 192, 106);
+}
+
+/* Sold or too expensive: flat dim palette colors instead of fading. */
+.store-card--unavailable {
+    background-color: rgb(36, 23, 24);
+    border-color: rgb(59, 35, 34);
+}
+
+.store-card--unavailable:hover {
+    border-color: rgb(59, 35, 34);
+}
+
+.store-card--unavailable .store-card-name,
+.store-card--unavailable .store-card-price {
+    color: rgb(138, 129, 107);
+}
+
+.store-leave {
+    align-self: flex-end;
+    padding: 12px 20px;
+    font-size: 20px;
+    letter-spacing: 2px;
+    color: rgb(244, 227, 178);
+    background-color: rgb(59, 35, 34);
+    border-width: 2px;
+    border-color: rgb(90, 52, 48);
+}
+
+.store-leave:hover {
+    border-color: rgb(240, 192, 106);
+}
+
 /* Counters */
 .counter-row {
     flex-direction: row;

@@ -4,6 +4,7 @@ using THPerfection.LevelGen.Authoring;
 using Unity.Collections;
 using Unity.Entities;
 using Unity.Mathematics;
+using Unity.Physics;
 using Unity.Rendering;
 using Unity.Transforms;
 using UnityEngine;
@@ -350,6 +351,20 @@ public static class BuildingRoomVisualUtility
         SetRenderingEnabled(entityManager, visualEntity, enabled);
     }
 
+    /// <summary>Physics only sees bodies that have a <see cref="PhysicsWorldIndex"/>.</summary>
+    static void SetCollisionEnabled(EntityManager entityManager, Entity entity, bool enabled)
+    {
+        if (!entityManager.HasComponent<PhysicsCollider>(entity)
+            || entityManager.HasComponent<PhysicsWorldIndex>(entity) == enabled)
+            return;
+
+        if (enabled)
+            entityManager.AddSharedComponent(entity, new PhysicsWorldIndex());
+        else
+            entityManager.RemoveComponent<PhysicsWorldIndex>(entity);
+    }
+
+    /// <summary>Shows or hides one door model part, and turns its collision on or off with it.</summary>
     static void SetRenderingEnabled(EntityManager entityManager, Entity entity, bool enabled)
     {
         if (entity == Entity.Null || !entityManager.Exists(entity))
@@ -359,6 +374,8 @@ public static class BuildingRoomVisualUtility
         // authoring GameObject was inactive and omitted from LinkedEntityGroup).
         if (entityManager.HasComponent<Prefab>(entity))
             return;
+
+        SetCollisionEnabled(entityManager, entity, enabled);
 
         if (enabled)
         {

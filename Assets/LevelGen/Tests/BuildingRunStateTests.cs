@@ -136,8 +136,8 @@ namespace THPerfection.LevelGen.Tests
             var state = BuildSurroundedCrossLayout();
             RoomInstance inner = state.Instances[0];
 
-            foreach (KeyValuePair<DoorEdgeKey, CellDoorState> entry in inner.DoorStates)
-                inner.SetDoorState(entry.Key, CellDoorState.Open);
+            foreach (DoorEdgeKey key in new List<DoorEdgeKey>(inner.DoorStates.Keys))
+                inner.SetDoorState(key, CellDoorState.Open);
 
             OfficeBuildingGenerator.ReclassifyDoorStates(state, catalog);
 
@@ -172,6 +172,40 @@ namespace THPerfection.LevelGen.Tests
             Assert.IsTrue(
                 FrontierContains(frontier, exteriorDoor),
                 "Expansion frontier should retry non-wall exterior doors even when previously closed.");
+        }
+
+        [Test]
+        public void ReclassifyDoorStates_opensOutsideDoors_evenAfterFailedPlacement()
+        {
+            var state = BuildExteriorDoorLayout();
+            var exteriorDoor = new DoorEdgeKey(FloorId.Main, int2.zero, DoorSide.North);
+            var frontier = new DoorwayFrontier();
+            frontier.MarkDead(new DoorwaySlot(FloorId.Main, int2.zero, DoorSide.North, 1));
+            state.SyncDeadDoorways(frontier);
+
+            OfficeBuildingGenerator.ReclassifyDoorStates(state, TestCatalog());
+
+            Assert.AreEqual(CellDoorState.Open, FindDoorState(state, exteriorDoor));
+        }
+
+        [Test]
+        public void ReclassifyDoorStates_closesDoorsIntoEnclosedGap()
+        {
+            var state = new BuildingRunState(Config(roomCount: 1, seed: 1));
+            FloorGrid grid = state.Occupancy.GetOrCreateFloor(FloorId.Main);
+
+            // Rooms on all four sides of the empty cell (0, 0). Corners stay empty: they do not let it out.
+            StampNeighbor(state, grid, RoomBuiltinTemplates.OneByOneNorth, new int2(0, -1), 1);
+            StampNeighbor(state, grid, RoomBuiltinTemplates.OneByOneNorth, new int2(0, 1), 2);
+            StampNeighbor(state, grid, RoomBuiltinTemplates.OneByOneNorth, new int2(1, 0), 3);
+            StampNeighbor(state, grid, RoomBuiltinTemplates.OneByOneNorth, new int2(-1, 0), 4);
+
+            OfficeBuildingGenerator.ReclassifyDoorStates(state, TestCatalog());
+
+            Assert.AreEqual(CellDoorState.Closed,
+                FindDoorState(state, new DoorEdgeKey(FloorId.Main, new int2(0, -1), DoorSide.North)));
+            Assert.AreEqual(CellDoorState.Open,
+                FindDoorState(state, new DoorEdgeKey(FloorId.Main, new int2(0, 1), DoorSide.North)));
         }
 
         static BuildingRunState BuildSurroundedCrossLayout()

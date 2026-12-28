@@ -14,7 +14,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 327258271715322483, guid: e5191b848c08baf468922fb1718e1f64, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 327258271715322483, guid: e5191b848c08baf468922fb1718e1f64, type: 3}
       propertyPath: m_IncludeLayers.m_Bits

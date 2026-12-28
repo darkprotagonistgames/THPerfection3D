@@ -18,6 +18,16 @@
 
         <!-- Middle: game view shows through -->
         <ui:VisualElement name="game-view" class="game-view" picking-mode="Ignore">
+            <!-- Card store: hidden until StoreView opens it. Before the scene panel, so scenes cover it -->
+            <ui:VisualElement name="store-panel" class="store-panel">
+                <ui:VisualElement class="section-header store-header">
+                    <ui:Label text="STORE" class="section-title" />
+                    <ui:Label name="store-coins" text="Coins: 0" class="store-coins" />
+                </ui:VisualElement>
+                <ui:VisualElement name="store-cards" class="store-cards" />
+                <ui:Label name="store-leave" text="LEAVE [Space]" class="store-leave" />
+            </ui:VisualElement>
+
             <!-- Visual novel scene: hidden until VisualNovelView opens it -->
             <ui:VisualElement name="scene-panel" class="scene-panel">
                 <ui:VisualElement class="scene-image-area" picking-mode="Ignore">
@@ -41,6 +51,12 @@
                 <ui:VisualElement class="counter counter--last">
                     <ui:Label text="Inventory" class="counter-label" />
                     <ui:Label name="inventory-value" text="00" class="counter-value" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="counter-row">
+                <ui:VisualElement class="counter counter--last">
+                    <ui:Label text="Coins" class="counter-label" />
+                    <ui:Label name="coins-value" text="00" class="counter-value" />
                 </ui:VisualElement>
             </ui:VisualElement>
 

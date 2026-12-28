@@ -1,0 +1,26 @@
+{
+    "name": "THPerfection.Coins.Tests",
+    "rootNamespace": "THPerfection.Coins.Tests",
+    "references": [
+        "THPerfection3D",
+        "THPerfection.GeneratedEvents",
+        "Unity.Entities",
+        "Unity.Transforms",
+        "Unity.Mathematics",
+        "Unity.Collections"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false,
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}

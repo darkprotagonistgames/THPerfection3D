@@ -40,7 +40,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `HurtboxOwner` | data | Character root that owns the hurtbox (damage sender). |
 | `HurtboxInvulnerabilityLink` | buffer | Points at TTL invuln record entities for this hurtbox. |
 | `HurtboxInvulnerabilityRecord` | data | TTL entity storing the attacker root this window applies to. |
-| `SpawnInvulnerabilityTag` | tag | Blocks hits for the first physics frame after spawn. |
+| `SpawnInvulnerabilityTag` | data | Blocks all hits while present. Seconds of game time left; 0 (spawned entities) lasts the first physics frame, the player gets 3 after a map exit. |
 | `CombatColliderLocalOffset` | data | Baked local pose so kinematic hit/hurt colliders follow the root. Non-uniform scale is already in the collider geometry, so it bakes as 1. |
 | `ConeAttackData` | data | Prefab, range, cone half-angle, cooldown, target layer mask. |
 | `TargetedAttackData` | data | Prefab, range, cooldown, target layer mask (closest hurtbox). |
@@ -100,6 +100,13 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 | `SpawnRequest` | buffer | Request `EcsSpawnBridge` to place a registered prefab near a point. |
 | `TtlData` | data | Seconds remaining; host entity is destroyed at zero. |
 
+### Coins
+
+| Type | Kind | What it does |
+|------|------|----------------|
+| `Coin` | data | Coin on the map: value and XZ pickup radius. Stays until collected. |
+| `CoinDrop` | data | Coin prefab and drop chance, baked on the enemy prefab by `CoinDropAuthoring`. |
+
 ### Rounds (`THPerfection.Rounds`)
 
 | Type | Kind | What it does |
@@ -113,7 +120,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 
 | Type | Kind | What it does |
 |------|------|----------------|
-| `GamePausedTag` | singleton tag | Exists while `GamePause` is paused (pause menu, omen pick or visual novel scene); attack and bullet-pattern systems early-out on it. |
+| `GamePausedTag` | singleton tag | Exists while `GamePause` is paused (pause menu, omen pick, visual novel scene or map exit); attack and bullet-pattern systems early-out on it. |
 
 ### Visual novel
 
@@ -173,9 +180,11 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `DamageEventLoggerSystem` | after event enable | Debug-logs enabled damage events (the only damage log). |
 | `DamageHealthSystem` | after event enable | Subtracts damage from victim `Health` (no logging). |
 | `DeathFromHealthSystem` | after health | Emits one `deathEvent` per victim per frame when health ≤ 0. |
+| `CoinDropSystem` | after event enable, before `DeathSystem`, `SystemBase` | Rolls `CoinDrop` once per dead entity and leaves a coin where it died. |
+| `CoinPickupSystem` | after transforms, `SystemBase` | Collects coins in reach of the player into `RunWallet`. |
 | `DeathSystem` | after event enable | Detaches `KeepAfterDeathTag` children, destroys dead hierarchy (once per entity per frame). |
 | `HurtboxInvulnerabilityCleanupSystem` | after TTL | Drops stale invuln buffer links. |
-| `SpawnInvulnerabilityCleanupSystem` | simulation, last | Removes spawn-invuln tags after one frame. |
+| `SpawnInvulnerabilityCleanupSystem` | simulation, last | Counts down `SpawnInvulnerabilityTag` and removes it when no time is left. |
 
 ### Building layout
 
@@ -189,6 +198,7 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | System | Group / notes | What it does |
 |--------|---------------|----------------|
 | `SpatialOccupancyUpdateSystem` | after transforms, before event enable | Resolves cell/room from layout blob; enables change tags; emits room events. |
+| `OutsideExitSystem` | after `SpatialOccupancyUpdateSystem`, `SystemBase` | Tells `MapExitDirector` when the player steps from a room to outside the building. |
 | `SpatialOccupancyCleanupSystem` | simulation, last | Disables `GridCellChanged` / `RoomChanged` after consumers. |
 
 ### Camera, spawn, radar, TTL, events
@@ -214,6 +224,9 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 - **`EcsSpawnBridge`** (MonoBehaviour) consumes `SpawnRequest` and instantiates registered prefabs.
 - **`PlayerInventoryManager`** (MonoBehaviour) reads the weapon catalog and spawns the active weapon entity.
 - **`RoundDirector`** (MonoBehaviour on `BuildingRunDirector`) runs the omen round cycle: offers three omens, applies the discard, rolls events from the kept pair, expands rooms and bulk-spawns enemy entities. No ECS system owns rounds.
+- **`MapExitDirector`** (MonoBehaviour, spawns itself) runs the map exit: back to spawn, omen draw, card store, deck shuffle, map expansion, invincibility.
+- **`RunWallet`** (static) holds the coins of the current run.
+- **Door collision** follows the door visuals: `BuildingRoomVisualUtility` adds or removes `PhysicsWorldIndex` on the open and closed door parts.
 - **`VisualNovelDirector`** (MonoBehaviour, spawns itself) queues and plays visual novel scenes while the game is paused. See [VisualNovelScenes.md](VisualNovelScenes.md).
 - **`BuildingLayoutEcsBridge`** (MonoBehaviour on `BuildingRunDirector`) commits `BuildingRunState` into the layout singleton and room entities.
 - **`CameraAnchorAuthoring`** (on room prefab children) bakes disabled room camera anchors; instance id stamped at spawn.

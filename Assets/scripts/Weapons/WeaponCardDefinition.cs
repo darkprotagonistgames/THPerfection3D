@@ -26,6 +26,9 @@ namespace THPerfection.Weapons
         [Tooltip("Weapon-system prefab (ConeAttack / TargetedAttack root). Baked by PlayerWeaponCatalogAuthoring.")]
         public GameObject WeaponSystemPrefab;
 
+        [Tooltip("Coins it costs in the store. GUESS: 3.")]
+        [Min(0)] public int Price = 3;
+
         [Header("Card stats (display only, I to V)")]
         [Range(0, MaxStat)] public int Power = 1;
         [Range(0, MaxStat)] public int Amount = 1;

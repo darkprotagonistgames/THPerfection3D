@@ -103,7 +103,7 @@ namespace THPerfection.LevelGen
                     addedInstances.Add(state.Instances[state.Instances.Count - 1]);
             }
 
-            ClassifyDoorStates(grid, frontier, connected, catalog, state.Instances, state.Floor);
+            ClassifyDoorStates(grid, connected, catalog, state.Instances, state.Floor);
             state.NotePassComplete(seed, frontier);
 
             return new ExpansionResult(
@@ -124,9 +124,8 @@ namespace THPerfection.LevelGen
             if (!state.Occupancy.TryGetFloor(state.Floor, out FloorGrid grid))
                 return;
 
-            state.RestoreExpansionFrontier(catalog, out DoorwayFrontier frontier, out HashSet<DoorEdgeKey> connected);
-            frontier.RestoreDead(state.DeadDoorways);
-            ClassifyDoorStates(grid, frontier, connected, catalog, state.Instances, state.Floor);
+            state.RestoreExpansionFrontier(catalog, out _, out HashSet<DoorEdgeKey> connected);
+            ClassifyDoorStates(grid, connected, catalog, state.Instances, state.Floor);
         }
 
         static void RunInitialPass(BuildingRunState state, RoomCatalog catalog)
@@ -197,7 +196,7 @@ namespace THPerfection.LevelGen
                     doorway);
             }
 
-            ClassifyDoorStates(grid, frontier, connected, catalog, state.Instances, state.Floor);
+            ClassifyDoorStates(grid, connected, catalog, state.Instances, state.Floor);
             state.NotePassComplete(seed, frontier);
         }
 
@@ -470,17 +469,18 @@ namespace THPerfection.LevelGen
             && socket.Cell.Equals(doorway.Cell)
             && socket.Side == doorway.Side;
 
+        /// <summary>
+        /// Connected = leads to another room. Open = leads outside the building. Closed = faces a wall
+        /// or a gap that rooms fully enclose.
+        /// </summary>
         static void ClassifyDoorStates(
             FloorGrid grid,
-            DoorwayFrontier frontier,
             HashSet<DoorEdgeKey> connected,
             RoomCatalog catalog,
             List<RoomInstance> instances,
             FloorId floor)
         {
-            var openKeys = new HashSet<DoorEdgeKey>();
-            foreach (DoorwaySlot slot in frontier.OpenSlots)
-                openKeys.Add(new DoorEdgeKey(slot));
+            HashSet<int2> outside = RoomPlacementRules.FindOutsideCells(grid);
 
             foreach (RoomInstance instance in instances)
             {
@@ -498,11 +498,7 @@ namespace THPerfection.LevelGen
                     if (connected.Contains(key)
                         || RoomPlacementRules.HasMatedDoor(grid, socket.Cell, socket.Side))
                         state = CellDoorState.Connected;
-                    else if (RoomPlacementRules.FacesAdjacentWall(grid, socket.Cell, socket.Side))
-                        state = CellDoorState.Closed;
-                    else if (frontier.IsDead(key))
-                        state = CellDoorState.Closed;
-                    else if (openKeys.Contains(key) || !grid.IsOccupied(neighbor))
+                    else if (outside.Contains(neighbor))
                         state = CellDoorState.Open;
                     else
                         state = CellDoorState.Closed;

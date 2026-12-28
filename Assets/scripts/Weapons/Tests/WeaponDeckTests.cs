@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using NUnit.Framework;
+using THPerfection.Store;
 
 namespace THPerfection.Weapons.Tests
 {
@@ -84,6 +85,61 @@ namespace THPerfection.Weapons.Tests
             int empty = deck.Hand[3] == null ? 3 : deck.Hand[2] == null ? 2 : 1;
             Assert.IsFalse(deck.Select(empty));
             Assert.IsNull(deck.Equipped);
+        }
+
+        [Test]
+        public void ShuffleIn_ReturnsDiscardsAndNewCards_KeepsHandAndEquipped()
+        {
+            var deck = new WeaponDeck<Card>(Cards(10), 7);
+            deck.DrawToFill();
+            deck.Select(0); // 1 equipped, 3 discarded, 4 in hand, 2 to draw
+            Card equipped = deck.Equipped;
+            var hand = new List<Card>(deck.Hand);
+
+            deck.ShuffleIn(new[] { new Card("new") }, 5);
+
+            Assert.AreEqual(0, deck.DiscardPileCount);
+            Assert.AreEqual(6, deck.DrawPileCount);
+            Assert.AreSame(equipped, deck.Equipped);
+            CollectionAssert.AreEqual(hand, deck.Hand);
+        }
+
+        [Test]
+        public void ShuffleIn_RefillsEmptyHand()
+        {
+            var deck = new WeaponDeck<Card>(Cards(4), 7);
+            deck.DrawToFill();
+            deck.Select(0);
+            Assert.AreEqual(0, deck.HandCount);
+
+            deck.ShuffleIn(null, 5);
+
+            Assert.AreEqual(3, deck.HandCount);
+            Assert.AreEqual(0, deck.DiscardPileCount);
+        }
+
+        [Test]
+        public void Store_OffersDistinctCards_SellsEachOnce_AndOnlyWhenPaid()
+        {
+            List<Card> stock = Cards(5);
+            stock.AddRange(stock.ToArray());
+            int coins = 5;
+            var store = new CardStore<Card>(stock, 9, _ => 3, price =>
+            {
+                if (price > coins)
+                    return false;
+                coins -= price;
+                return true;
+            });
+
+            Assert.AreEqual(3, store.Offers.Count);
+            CollectionAssert.AllItemsAreUnique(store.Offers);
+            Assert.IsTrue(store.TryBuy(1));
+            Assert.IsFalse(store.TryBuy(1), "Already sold.");
+            Assert.IsFalse(store.TryBuy(0), "Only 2 coins left.");
+            Assert.IsFalse(store.TryBuy(-1));
+            Assert.AreEqual(2, coins);
+            CollectionAssert.AreEqual(new[] { store.Offers[1] }, store.Bought);
         }
 
         [Test]

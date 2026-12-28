@@ -76,8 +76,7 @@ namespace THPerfection.LevelGen
         }
 
         /// <summary>
-        /// Shows frontier (<see cref="CellDoorState.Open"/>) doors open for an expansion/spawn pass.
-        /// Logical door states on <see cref="BuildingRunState"/> are unchanged.
+        /// Marks the start of an expansion/spawn pass.
         /// </summary>
         public void EnterSpawningDoorPhase()
         {
@@ -86,7 +85,7 @@ namespace THPerfection.LevelGen
         }
 
         /// <summary>
-        /// Closes unconnected frontier doors for active gameplay. Connected passages stay open.
+        /// Back to gameplay after a spawn pass, with every door reclassified for the current layout.
         /// </summary>
         public void EnterGameplayDoorPhase()
         {

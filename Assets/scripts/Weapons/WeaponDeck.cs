@@ -6,8 +6,8 @@ namespace THPerfection.Weapons
     /// <summary>
     /// Runtime weapon deck: draw pile, a hand of <see cref="HandSize"/> cards and the equipped card.
     /// Selecting a hand card equips it, discards the rest of the hand (and the previously equipped
-    /// card), then draws a fresh hand. When the draw pile is empty nothing is drawn; there is no
-    /// automatic reshuffle (a shuffle ability comes later).
+    /// card), then draws a fresh hand. When the draw pile is empty nothing is drawn; the discard pile
+    /// only comes back through <see cref="ShuffleIn"/>, which runs each time the player leaves the map.
     /// Plain C# so it can be unit tested without a scene.
     /// </summary>
     public sealed class WeaponDeck<TCard> where TCard : class
@@ -91,6 +91,27 @@ namespace THPerfection.Weapons
 
             DrawToFill();
             return true;
+        }
+
+        /// <summary>
+        /// Shuffles the whole discard pile and any <paramref name="newCards"/> into the draw pile, then
+        /// fills empty hand slots. The hand and the equipped card stay as they are.
+        /// </summary>
+        public void ShuffleIn(IEnumerable<TCard> newCards, uint seed)
+        {
+            _drawPile.AddRange(_discardPile);
+            _discardPile.Clear();
+            if (newCards != null)
+            {
+                foreach (TCard card in newCards)
+                {
+                    if (card != null)
+                        _drawPile.Add(card);
+                }
+            }
+
+            Shuffle(_drawPile, seed == 0 ? 1u : seed);
+            DrawToFill();
         }
 
         static void Shuffle(List<TCard> list, uint seed)

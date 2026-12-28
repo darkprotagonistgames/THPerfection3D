@@ -40,6 +40,24 @@ namespace THPerfection.LevelGen.Tests
         }
 
         [Test]
+        public void Expansions_alwaysLeaveADoorToTheOutside()
+        {
+            var catalog = TestCatalog();
+            for (uint seed = 1; seed <= 100; seed++)
+            {
+                var state = new BuildingRunState(Config(roomCount: 12, seed: seed));
+                OfficeBuildingGenerator.GenerateMainFloorInto(state, catalog);
+                for (uint exit = 1; exit <= 5; exit++)
+                {
+                    OfficeBuildingGenerator.ExpandMainFloor(state, catalog, 8, seed * 1000 + exit);
+                    Assert.IsTrue(
+                        state.Instances.Exists(room => new List<CellDoorState>(room.DoorStates.Values).Contains(CellDoorState.Open)),
+                        $"Seed {seed}, exit {exit}: the player cannot leave again.");
+                }
+            }
+        }
+
+        [Test]
         public void GenerateMainFloor_expandsBeyondTwoRooms()
         {
             var result = OfficeBuildingGenerator.GenerateMainFloor(

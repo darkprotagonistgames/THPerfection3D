@@ -70,6 +70,25 @@ Examples of event outcomes (non-exhaustive):
 
 Events should target the **persistent run world**, not a disposable sub-scene that is thrown away when the round ends.
 
+## Leaving the map
+
+Doors that face the outside of the building are open. When the player walks out of one, the game pauses and `MapExitDirector` runs these steps in order:
+
+1. The player goes back to where they spawned.
+2. A round starts: omen draw, discard one, events applied.
+3. The **store** offers 3 random weapon cards for coins. Each can be bought once.
+4. Bought cards and the whole discard pile are shuffled into the draw pile, even when nothing was bought. The hand and the equipped card stay.
+5. The map expands.
+6. Play resumes and the player is invincible for 3 seconds.
+
+**Coins:** enemies with `CoinDropAuthoring` have a chance to drop a coin where they die. The player collects it by walking over it. Coins stay on the map between rounds. The total lasts for the run only.
+
+**Guesses to tune:** 25% drop chance and coin value 1 (zombie and coin prefabs), price 3 (each weapon card).
+
+## Controls
+
+The game is designed mainly for **controller**. Every new feature must be fully playable on a controller, and its on-screen prompts show controller buttons when one is connected (`InputPrompt`). Keyboard and mouse stay supported. Picking one of three cards (omens, store) uses the left, top and right face buttons, like the weapon hand; the bottom button leaves the store.
+
 ## Persistence between rounds
 
 Critical rule: **nothing is removed between rounds** solely because a round ended.

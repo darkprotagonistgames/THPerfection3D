@@ -86,7 +86,9 @@ namespace THPerfection.Rounds
                     DrawChoice();
                     break;
                 case RoundPhase.Gameplay:
-                    DrawStatus();
+                    // Its Next round button must not start a round behind the store.
+                    if (!GamePause.IsPausedFor(PauseReason.MapExit))
+                        DrawStatus();
                     break;
             }
         }
@@ -102,7 +104,7 @@ namespace THPerfection.Rounds
             float y = Screen.height * 0.5f - cardH * 0.5f;
 
             GUI.Label(new Rect(x, y - 30f, totalW, 24f),
-                $"Round {_rounds.RoundIndex}: discard one omen (click or press 1-3). The other two shape this round's events.",
+                $"Round {_rounds.RoundIndex}: discard one omen ({InputPrompt.ForCard(0)}, {InputPrompt.ForCard(1)} or {InputPrompt.ForCard(2)}). The other two shape this round's events.",
                 PaletteGui.Label);
 
             for (int i = 0; i < omens.Count; i++)
@@ -112,7 +114,7 @@ namespace THPerfection.Rounds
                 GUI.Box(rect, omen.Label, PaletteGui.Panel);
                 GUI.Label(new Rect(rect.x + 8f, rect.y + 24f, cardW - 16f, cardH - 64f), omen.Description, PaletteGui.Secondary);
 
-                if (GUI.Button(new Rect(rect.x + 8f, rect.yMax - 34f, cardW - 16f, 26f), i < DiscardActionNames.Length ? $"Discard [{i + 1}]" : "Discard", PaletteGui.Button))
+                if (GUI.Button(new Rect(rect.x + 8f, rect.yMax - 34f, cardW - 16f, 26f), i < DiscardActionNames.Length ? $"Discard [{InputPrompt.ForCard(i)}]" : "Discard", PaletteGui.Button))
                     _rounds.DiscardOmen(i);
             }
         }

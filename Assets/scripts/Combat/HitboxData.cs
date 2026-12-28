@@ -44,7 +44,11 @@ public struct HurtboxOwner : IComponentData
 }
 
 /// <summary>
-/// Temporary tag added at spawn to prevent instant death from overlapping hitboxes
-/// (e.g. if the player's hitbox is active at the spawn origin).
+/// Blocks every hit while present. Added at spawn to prevent instant death from overlapping hitboxes
+/// (e.g. if the player's hitbox is active at the spawn origin), and to the player after a map exit.
 /// </summary>
-public struct SpawnInvulnerabilityTag : IComponentData { }
+public struct SpawnInvulnerabilityTag : IComponentData
+{
+    /// <summary>Game time left. Zero lasts for the first frame only.</summary>
+    public float SecondsRemaining;
+}
