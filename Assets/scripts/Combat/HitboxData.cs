@@ -14,6 +14,16 @@ public struct HitboxOwner : IComponentData
     public Entity Value;
 }
 
+/// <summary>
+/// On a hitbox: the owner dies when this hitbox lands its first hit, and it never hits again.
+/// Handled by <see cref="HitboxTriggerSystem"/>.
+/// </summary>
+public struct DieOnHit : IComponentData
+{
+    /// <summary>Set on the first hit. The owner is only destroyed a frame later, after more physics steps may have run.</summary>
+    public bool Spent;
+}
+
 /// <summary>Passive receiver volume baked onto trigger collider entities.</summary>
 public struct HurtboxData : IComponentData
 {

@@ -554,8 +554,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4be49041f3b96724691080e47538d719, type: 2}
   - {fileID: 11400000, guid: 3b6617eebe1d0714eb9a65b8faa6007b, type: 2}
   - {fileID: 11400000, guid: 2490a50e2ea0a204eb4a271917c54959, type: 2}
+  - {fileID: 11400000, guid: f7b5310bdd387a6489d9245f273b5532, type: 2}
   BeginFirstRoundOnRunStart: 1
   CellScatter: 0.35
+  SwarmSpacing: 10
   SpawnHeightOffset: 0
 --- !u!1 &902263794
 GameObject:

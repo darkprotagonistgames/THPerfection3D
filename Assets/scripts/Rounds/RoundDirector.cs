@@ -34,6 +34,9 @@ namespace THPerfection.Rounds
         [Tooltip("Spawn scatter inside a cell, as a fraction of cell size from the cell center. GUESS: 0.35.")]
         [Range(0f, 0.5f)] public float CellScatter = 0.35f;
 
+        [Tooltip("Gap between enemies of an event that spawns together (units).")]
+        [Min(0f)] public float SwarmSpacing = 10f;
+
         [Tooltip("Height above the floor to place spawned enemies.")]
         public float SpawnHeightOffset;
 
@@ -296,19 +299,39 @@ namespace THPerfection.Rounds
                 ? em.GetComponentData<LocalTransform>(prefab)
                 : LocalTransform.Identity;
 
+            int2 swarmCell = default;
+            if (evt.SpawnTogether)
+            {
+                List<int2> swarmCells = cellsByRoom[roomPool[rng.NextInt(roomPool.Count)]];
+                swarmCell = swarmCells[rng.NextInt(swarmCells.Count)];
+            }
+
             using NativeArray<Entity> spawned = em.Instantiate(prefab, count, Allocator.Temp);
             for (int i = 0; i < spawned.Length; i++)
             {
-                int roomId = roomPool[evt.SpawnTarget == RoundSpawnTarget.RandomRoomAwayFromPlayer ? 0 : rng.NextInt(roomPool.Count)];
-                List<int2> cells = cellsByRoom[roomId];
-                int2 cell = cells[rng.NextInt(cells.Count)];
+                int2 cell;
+                float2 jitter;
+                if (evt.SpawnTogether)
+                {
+                    cell = swarmCell;
+                    jitter = SwarmFormation.Offset(i, count, SwarmSpacing, CellScatter * config.CellSize);
+                }
+                else
+                {
+                    int roomId = roomPool[evt.SpawnTarget == RoundSpawnTarget.RandomRoomAwayFromPlayer ? 0 : rng.NextInt(roomPool.Count)];
+                    List<int2> cells = cellsByRoom[roomId];
+                    cell = cells[rng.NextInt(cells.Count)];
+                    jitter = rng.NextFloat2(-CellScatter, CellScatter) * config.CellSize;
+                }
 
                 Vector3 center = LevelGenWorldTransform.CellCenter(cell, config.CellSize, config.FloorY);
-                float2 jitter = rng.NextFloat2(-CellScatter, CellScatter) * config.CellSize;
 
                 LocalTransform t = prefabTransform;
                 t.Position = new float3(center.x + jitter.x, center.y + SpawnHeightOffset, center.z + jitter.y);
                 em.SetComponentData(spawned[i], t);
+                // Hitboxes follow the root's LocalToWorld. Without this, the first physics step would still
+                // have them at the prefab's position, where they could hit a player standing there.
+                em.SetComponentData(spawned[i], new LocalToWorld { Value = t.ToMatrix() });
                 em.AddComponent<SpawnInvulnerabilityTag>(spawned[i]);
                 em.AddComponentData(spawned[i], new SpawnedByRound { RoundIndex = roundIndex });
             }

@@ -67,11 +67,20 @@ public static class RoundSampleContentMenu
         infested.EnemyCountMax = 12;
         infested.SpawnTarget = RoundSpawnTarget.RoomsAddedByThisEvent;
 
+        RoundEventDefinition rats = Event("rat_swarm", "Rat Swarm", 2f,
+            "Twenty rats pour out of one room. One bite each, so sweep them up together.",
+            (OmenType.ColdCoffee, 2.5f), (OmenType.QuietFloor, 0.5f));
+        rats.EnemyPrefabId = "rat";
+        rats.EnemyCountMin = 20;
+        rats.EnemyCountMax = 20;
+        rats.SpawnTarget = RoundSpawnTarget.RandomRoomAwayFromPlayer;
+        rats.SpawnTogether = true;
+
         Event("quiet_shift", "Quiet Shift", 1f,
             "Nothing happens. Placeholder until pickups exist.",
             (OmenType.QuietFloor, 2f), (OmenType.MemoFromAbove, 0.5f));
 
-        foreach (Object o in new Object[] { lights, overtime, memo, quiet, restructuring, coffee, shamble, horde, wing, infested })
+        foreach (Object o in new Object[] { lights, overtime, memo, quiet, restructuring, coffee, shamble, horde, wing, infested, rats })
             EditorUtility.SetDirty(o);
 
         AssetDatabase.SaveAssets();

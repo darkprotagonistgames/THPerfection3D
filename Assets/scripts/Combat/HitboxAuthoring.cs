@@ -18,6 +18,9 @@ public class HitboxAuthoring : MonoBehaviour
     [Tooltip("Weapon type stored on damageEvent.sourceType.")]
     public wepon WeaponType = wepon.bat;
 
+    [Tooltip("The owner dies when this hitbox lands a hit, e.g. a rat that bites once.")]
+    public bool DieOnHit;
+
     [Tooltip("Character root; if null, uses parent CharacterSettings.")]
     public Transform OwnerOverride;
 
@@ -63,6 +66,8 @@ public class HitboxAuthoring : MonoBehaviour
                 WeaponType = authoring.WeaponType,
             });
             AddComponent(entity, new HitboxOwner { Value = ownerEntity });
+            if (authoring.DieOnHit)
+                AddComponent(entity, new DieOnHit());
             CombatColliderBakeUtility.BakeLocalOffset(this, authoring, entity);
         }
     }

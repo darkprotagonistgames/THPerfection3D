@@ -36,6 +36,7 @@ When you add, rename, or remove a custom `IComponentData`, buffer, or system, up
 |------|------|----------------|
 | `HitboxData` | data | Attack volume damage and weapon type. |
 | `HitboxOwner` | data | Character root that owns the hitbox (self-hit checks). |
+| `DieOnHit` | data | On a hitbox: its owner dies on the first landed hit (rat bite); `Spent` stops a second hit. |
 | `HurtboxData` | data | Receiver category and per-attacker invuln duration. |
 | `HurtboxOwner` | data | Character root that owns the hurtbox (damage sender). |
 | `HurtboxInvulnerabilityLink` | buffer | Points at TTL invuln record entities for this hurtbox. |
@@ -173,7 +174,7 @@ Do not edit the generated file by hand; change the ECS Event System config and r
 | `TargetedAttackSystem` | after transforms | Spawns attack prefab at closest matching hurtbox in range. Skips while `GamePausedTag` exists. |
 | `DirectDamageSystem` | after targeted attack, before event enable | Emits `damageEvent` from `AttackSpawnContext`, then destroys self. |
 | `CombatColliderFollowOwnerSystem` | fixed-step, first | Re-applies baked local offset on kinematic hit/hurt bodies. |
-| `HitboxTriggerSystem` | physics simulation | Overlap hitbox→hurtbox → `damageEvent` + invuln TTL records. |
+| `HitboxTriggerSystem` | physics simulation | Overlap hitbox→hurtbox → `damageEvent` + invuln TTL records. A `DieOnHit` hitbox also emits `deathEvent` for its owner. |
 | `BulletPatternSystem` | after transforms | Fires fan / ring / spiral volleys of bullet prefabs at the closest matching hurtbox in range; sets `HitboxOwner` to the shooter. Skips while `GamePausedTag` exists. |
 | `BulletMoveSystem` | fixed-step, before physics | Integrates `BulletData` (accel, cap, turn) into `PhysicsVelocity` or `LocalTransform`. |
 | `BulletHitSystem` | physics simulation, after `HitboxTriggerSystem` | Zeroes TTL and strips `HitboxData` on destroy-on-hit bullets that overlap a hurtbox. |

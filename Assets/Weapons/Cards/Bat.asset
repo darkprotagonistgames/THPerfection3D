@@ -17,9 +17,10 @@ MonoBehaviour:
   Kind: Melee
   Icon: {fileID: 0}
   WeaponSystemPrefab: {fileID: 1577290163218352791, guid: 0f12913b672816b4e938f541051687ab, type: 3}
+  Price: 3
   Power: 3
   Amount: 1
-  Cooldown: 3
+  Cooldown: 5
   Range: 2
   Special: 0
   Description: A trusty office bat. Swings in a 90 degree arc in front of you.

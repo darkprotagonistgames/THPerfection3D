@@ -58,6 +58,9 @@ namespace THPerfection.Rounds
 
         public RoundSpawnTarget SpawnTarget = RoundSpawnTarget.RandomRoomAwayFromPlayer;
 
+        [Tooltip("Spawn the whole group packed together in one spot, so it attacks as a swarm.")]
+        public bool SpawnTogether;
+
         public string Id => string.IsNullOrWhiteSpace(EventId) ? name : EventId;
 
         public string Label => string.IsNullOrWhiteSpace(DisplayName) ? Id : DisplayName;

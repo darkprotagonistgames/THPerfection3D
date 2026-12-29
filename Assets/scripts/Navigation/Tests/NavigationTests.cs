@@ -211,6 +211,50 @@ namespace THPerfection.Navigation.Tests
             Assert.Greater(highest, CellSize * 0.5f, "The route has to pass through the room on top.");
         }
 
+        /// <summary>The values on the rat prefab. A bite lands about this far from the player.</summary>
+        [Test]
+        public void FastSwarm_PoursThroughDoors_AndEveryMemberReachesThePlayer()
+        {
+            const float biteReach = 16f;
+            CommitLayout(DetourLayout(shortcut: false));
+            CreatePlayer(new float2(150f, 0f));
+
+            BlobAssetReference<MoveToStats> stats = BlobAssetReference<MoveToStats>.Create(
+                new MoveToStats { Acceleration = 2000f, MaxMoveSpeed = 225f });
+            var alive = new List<Entity>();
+            for (int i = 0; i < 20; i++)
+            {
+                Entity rat = CreateZombie(THPerfection.Rounds.SwarmFormation.Offset(i, 20, 10f, 52f));
+                _em.SetComponentData(rat, new NavAgent { TurnRate = math.radians(720f), Spacing = 8f });
+                _em.SetComponentData(rat, new MoveToStatsReference { Stats = stats });
+                alive.Add(rat);
+            }
+
+            float first = -1f, last = -1f;
+            for (float t = 0f; t < 20f && alive.Count > 0; t += Dt)
+            {
+                Step();
+                for (int i = alive.Count - 1; i >= 0; i--)
+                {
+                    if (math.distance(Position(alive[i]), new float2(150f, 0f)) > biteReach)
+                        continue;
+                    _em.DestroyEntity(alive[i]);
+                    alive.RemoveAt(i);
+                    first = first < 0f ? t : first;
+                    last = t;
+                }
+            }
+
+            int stuck = alive.Count;
+            foreach (Entity rat in alive)
+                _em.DestroyEntity(rat);
+            stats.Dispose();
+
+            TestContext.WriteLine($"First bite at {first:0.00}s, last at {last:0.00}s.");
+            Assert.AreEqual(0, stuck, "Rats that never arrived.");
+            Assert.Less(last - first, 3f, "The swarm has to arrive together.");
+        }
+
         [Test]
         public void DoorOnOneSideOnly_IsClosed()
         {

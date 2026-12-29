@@ -9,6 +9,7 @@ using Unity.Physics.Systems;
 /// Hitbox-led trigger handling: when a hitbox overlaps a hurtbox, emits
 /// <see cref="damageEvent"/> on the hurtbox owner unless a linked TTL record
 /// already tracks this attacker within <see cref="HurtboxData.InvulnerabilitySeconds"/>.
+/// A hitbox with <see cref="DieOnHit"/> also emits a <see cref="deathEvent"/> for its owner.
 /// </summary>
 [BurstCompile]
 [UpdateInGroup(typeof(PhysicsSimulationGroup))]
@@ -64,6 +65,7 @@ public partial struct HitboxTriggerSystem : ISystem
             InvulnerableLookup = invulnerableLookup,
             InvulnLinkLookup = invulnLinkLookup,
             InvulnRecordLookup = invulnRecordLookup,
+            DieOnHitLookup = SystemAPI.GetComponentLookup<DieOnHit>(),
             ProcessedPairs = _processedPairs.AsParallelWriter(),
             Ecb = ecb.AsParallelWriter(),
         };
@@ -83,6 +85,7 @@ public partial struct HitboxTriggerSystem : ISystem
         [ReadOnly] public ComponentLookup<SpawnInvulnerabilityTag> InvulnerableLookup;
         [ReadOnly] public BufferLookup<HurtboxInvulnerabilityLink> InvulnLinkLookup;
         [ReadOnly] public ComponentLookup<HurtboxInvulnerabilityRecord> InvulnRecordLookup;
+        public ComponentLookup<DieOnHit> DieOnHitLookup;
         public NativeParallelHashMap<long, byte>.ParallelWriter ProcessedPairs;
         public EntityCommandBuffer.ParallelWriter Ecb;
 
@@ -138,6 +141,15 @@ public partial struct HitboxTriggerSystem : ISystem
 
             if (HasInvulnerabilityRecord(hurtboxEntity, hitboxOwner, InvulnLinkLookup, InvulnRecordLookup))
                 return;
+
+            if (DieOnHitLookup.HasComponent(hitboxEntity))
+            {
+                if (DieOnHitLookup[hitboxEntity].Spent)
+                    return;
+
+                DieOnHitLookup[hitboxEntity] = new DieOnHit { Spent = true };
+                hitboxOwner.CreatedeathEvent(Ecb, hitboxEntity.Index);
+            }
 
             // Sort by hurtbox so buffer commands for the same target stay ordered across trigger pairs.
             int sortKey = hurtboxEntity.Index;

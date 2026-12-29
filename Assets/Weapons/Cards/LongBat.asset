@@ -17,9 +17,10 @@ MonoBehaviour:
   Kind: Melee
   Icon: {fileID: 0}
   WeaponSystemPrefab: {fileID: 3320494480294988293, guid: 0f57bba03dac1fe4fb1be938b9cf241e, type: 3}
+  Price: 3
   Power: 3
   Amount: 1
-  Cooldown: 2
+  Cooldown: 5
   Range: 4
   Special: 0
   Description: Extra reach for keeping the crowd at a distance.

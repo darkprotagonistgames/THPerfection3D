@@ -81,6 +81,8 @@ Doors that face the outside of the building are open. When the player walks out 
 5. The map expands.
 6. Play resumes and the player is invincible for 3 seconds.
 
+**Rats:** weak alone and dangerous in numbers. The Rat Swarm event sends 20 from one spot, slightly slower than the player. A rat dies on contact and deals 1 damage. Any hit kills it, so melee swings and area attacks are the productive answer; single-target weapons are not. Rats drop no coins.
+
 **Coins:** enemies with `CoinDropAuthoring` have a chance to drop a coin where they die. The player collects it by walking over it. Coins stay on the map between rounds. The total lasts for the run only.
 
 **Guesses to tune:** 25% drop chance and coin value 1 (zombie and coin prefabs), price 3 (each weapon card).
